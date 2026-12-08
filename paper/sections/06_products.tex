@@ -14,9 +14,9 @@ images, and video to infer emotion and need, reporting about 12 emotions
 across roughly 120 breeds with a headline accuracy of
 81.5\%~\cite{traini2024}. Its founder has publicly conceded that audio alone
 is insufficient and that body language and face must be fused to reach the
-claimed accuracy, an implicit admission that the product is multimodal
-affect inference; the reverse direction (human speech rendered as ``dog'')
-is far weaker, on the order of 40\% in independent coverage.
+claimed accuracy~\cite{traini2024}, which locates the product in
+multimodal affect inference; the reverse direction, human speech rendered as
+``dog,'' is reported at about 40\%.
 \sys{MeowTalk} applies the idea to cats~\cite{meowtalk2020}, the
 \sys{Petpuls} collar classifies emotional states from
 vocalizations~\cite{petpuls2021}, and in China ``Meng Xiao Yi'' reports a
@@ -24,7 +24,7 @@ Qwen-based model trained on millions of pet voiceprints with a claimed
 94.6\% emotion accuracy~\cite{mengxiaoyi2026}. Table~\ref{tab:products}
 audits the landscape against the ladder.
 
-Read carefully, every headline number is an emotion-classification metric,
+Every headline number is an emotion-classification metric,
 not a translation metric. ``81.5\%'' means that on some held-out set the
 model's emotion label agreed with a human-assigned label 81.5\% of the
 time. That is a real, falsifiable Rung-2 result, if the test set, label
@@ -70,6 +70,28 @@ dog~\cite{sci2022explainable}, and a language model trained on human text
 amplifies the projection, risking teaching owners to ignore the dog's real
 body signals in favor of a flattering sentence.
 
+The Clever Hans effect has a modern form, and it is the same fault that makes
+a leaderboard untrustworthy. Pfungst's control
+was to hide the asker: when the questioner could not see the horse, the horse
+could not do arithmetic~\cite{pfungst1911}. The cues did not disappear, they
+moved --- out of the human face and into the corpus, the annotation, and the
+evaluation set. A reward model fitted to human preference ratings learns that
+long, confident and neatly formatted answers get rated well, and the policy
+learns to produce them; that is the documented mechanism behind
+sycophancy, the tendency to endorse the user's premise before testing
+it~\cite{ouyang2022instruct,sharma2023sycophancy}. When the judge is itself a
+language model, as in most current DPO and GRPO pipelines, the same drift
+happens one level up: models learn the judge's fingerprints, verbosity and
+position bias included, and learn to write so as not to be marked
+down~\cite{zheng2023judge,rafailov2023dpo,shao2024grpo}. Nobody needs to be
+deceived for a score to stop measuring the world. Read against this, an app
+that prints ``I love you'' after a bark is doing what the horse did:
+responding to the shape of the occasion rather than to any question the animal
+asked. The difference is that Pfungst caught it with one clever control, and
+catching it in a corpus takes a held-out split, a blinded rater and an
+independent error signal --- which is what almost nobody in this market
+publishes.
+
 A defensible evaluation program therefore has four ingredients: defined
 labels and disclosed protocols on a public held-out corpus, the BEANS/BirdSet
 discipline applied to dogs~\cite{hagiwara2023beans}; calibration, so
@@ -95,10 +117,9 @@ Documentation practices such as datasheets and model cards exist to make a
 system's limits legible~\cite{gebru2021datasheets,mitchell2019modelcards},
 and the hallucination literature shows that fluent generation routinely
 outruns its evidence~\cite{ji2023hallucination,maynez2020faithfulness}.
-Table~\ref{tab:limits} consolidates the limitations this survey has
-identified. We propose a simple demarcation: a canine communication system
-should be called a translator only if its outputs are scored against an
-independent, animal-grounded error signal. By this criterion no current
+Table~\ref{tab:limits} consolidates the limitations. One demarcation settles
+the naming: a canine system earns the word ``translator'' only if its outputs
+are scored against an independent, animal-grounded error signal. By this criterion no current
 product qualifies; the soundboard paradigm qualifies at the word level; the
 rest is affect classification with a narrative interface. This is the
 difference between a measurement and a story.
@@ -147,30 +168,6 @@ bark-to-sentence apps~\cite{traini2024} & rendered sentence & none (no intended 
 \bottomrule
 \end{tabular}
 \end{table}
-
-Figure~\ref{fig:evidence} reads the two audits together. Counting the entries
-of Tables~\ref{tab:evidence} and \ref{tab:products} by the rung each one
-actually reaches gives a shape no single table shows: seven falsifiable
-canine studies cluster at rungs 1--3, five consumer products cluster at
-rung 2, and right of the gap the validated column is empty while the claim
-column holds one entry --- the bark-to-sentence category, scored at the rung
-it advertises. Evidence and marketing here differ less in quality than in
-location.
-
-\begin{figure}[htbp]
-\centering
-\resizebox{0.94\textwidth}{!}{\input{figures/fig6_evidence.tex}}
-\caption{Catalogued entries per rung of the ladder. Green: the canine studies
-of Table~\ref{tab:evidence} that carry an independent error signal, assigned
-to the rung each study reaches (the growl study spans rungs 2--3 and is
-counted at rung 2; the bark-to-sentence row is excluded from this series).
-Rose: the audited products of Table~\ref{tab:products} at their actual rung
-(DogTok, a command-to-bark aid, has no receptive rung and is left out), plus
-the bark-to-sentence category placed at the rung it claims. The shaded
-region is the semantic gap of Figure~\ref{fig:ladder}: nothing to its right
-has been validated.}
-\label{fig:evidence}
-\end{figure}
 
 \begin{table}[htbp]
 \centering

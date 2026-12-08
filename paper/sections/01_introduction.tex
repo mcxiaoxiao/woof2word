@@ -1,13 +1,20 @@
 \section{Introduction: The Oldest Silence}
 \label{sec:intro}
 
-For at least fifteen thousand years humans have lived alongside
-dogs~\cite{frantz2016genomic}, and for nearly as long we have talked
-\emph{at} them without ever talking \emph{with} them. Folktales grant the
-hero a magic fern-seed or a drop of dragon's blood that lets him understand
-the speech of beasts; the wish is older than science. What is new is the
-scale of the longing, and the arrival of a technology that claims to
-satisfy it.
+Fourteen thousand years ago, on the right bank of the Rhine where Bonn stands
+today, a puppy of about seven months was laid in a grave beside an adult man
+and an adult woman, with ochre and grave goods, in the same
+funeral~\cite{janssens2018oberkassel}. Its bones tell an unglamorous story: it caught
+canine distemper as a young puppy and should have died of it, and it survived
+only because somebody fed it and carried it through the illness. So the
+oldest dog burial we have is not the grave of a hunting instrument. It is the
+grave of a patient, and the species have been living together since at least
+this far back~\cite{frantz2016genomic}. For that whole time we have read the
+dog's eyes, posture and voice, and talked \emph{at} it without ever talking
+\emph{with} it. Folktales grant the hero a magic fern-seed or a drop of
+dragon's blood that lets him understand the speech of beasts; the wish is
+older than science. What is new is the scale of the longing, and the arrival
+of a technology that claims to satisfy it.
 
 Roughly \textbf{900 million dogs} live on Earth~\cite{dogster2026stats},
 some \textbf{half a billion} of them as companions in human
@@ -27,23 +34,29 @@ point.
 The old wish now arrives packaged as a product. A smartphone application
 records a bark and returns a sentence, ``I want to play,'' ``my tummy
 hurts,'' ``I love you,'' in under a second, with a large advertised
-accuracy. The curious reader is left with two questions that turn out to be
-surprisingly hard to answer: \emph{how far are we, actually, from
-translating what a dog says?} and, more fundamentally, \emph{is the thing
-possible at all?}
+accuracy. Two questions follow, and the second is the harder one: \emph{how
+far are we, actually, from translating what a dog says?} and, more
+fundamentally, \emph{is the thing possible at all?}
 
-We refuse to answer with a single number. ``Translation'' is not one
-capability but a stack of them, and the distance to each layer is different
-in kind. A system that reports whether a dog is relaxed or distressed is
-doing something real and useful; a system that claims to render the dog's
-``words'' as an English sentence is doing something else. Our central move
-is to make that stack explicit, a five-rung \emph{translation ladder}
-(Section~\ref{sec:ladder}), and to locate current research and current
-products on it. The headline finding is easy to state and, we will argue,
-well supported: \textbf{today's best systems live on the second rung,
-affect classification, with a handful of careful laboratory studies
-reaching toward the third.} Everything above that remains either
-aspirational or, in the strong sense, ill-posed.
+A useful answer starts by separating the capabilities often grouped under
+``translation.'' A system that reports whether a dog is relaxed or
+distressed addresses a different question from one that infers intent or
+renders a bark as a sentence. Our five-rung \emph{translation ladder}
+(Section~\ref{sec:ladder}) makes those questions explicit and locates current
+research and products on the same scale.
+
+Each rung is a different sentence handed to the owner. Rung~1 says ``that is
+my dog, not the neighbour's''; rung~2 says ``it is worked up''; rung~3 says
+``it wants to go out''; rung~4 says ``it wants the frisbee''; rung~5 lets the
+owner ask ``are you hurt?'' and get something back that can be replied to.
+The rungs are ordered by two questions that travel together: what would have
+to be true of the dog for that sentence to be correct, and who is in a
+position to check it. Read that way, the ladder stops being a difficulty
+scale and becomes a list of the evidence each claim is entitled to. The
+evidence is strongest for signal and affect recognition, with controlled
+laboratory studies beginning to reach toward intent. Higher levels invite
+clear next questions about reference, sequence structure, and the conditions
+required for dialogue.
 
 Four currents make this the right moment for such a survey. The human
 translation stack has matured into a reusable toolkit, from sequence-to-sequence
@@ -61,51 +74,46 @@ group's bark and growl psychophysics to the UC San Diego soundboard
 studies~\cite{pongracz2005barks,farago2017growls,bastos2024plos,bastos2024scirep}.
 The intersection of these four currents is the space this paper maps.
 
-A survey that only estimates distances implicitly assumes the destination
-exists, so we also adjudicate feasibility against three historical
-templates (Section~\ref{sec:feasibility}). \emph{Alchemy} pursued a target
-that rested on a category error; no amount of effort would reach it.
-\emph{Heavier-than-air flight} was widely declared impossible by competent
-authorities, yet rested on sound physics and fell once the right mechanisms
-were assembled. \emph{Perpetual motion} is provably impossible, ruled out by
-conservation laws. Our layered verdict: the lower rungs (affect, intent)
-resemble flight, hard but grounded with existence proofs already in hand;
-the upper rung (open-ended sentence translation of a non-linguistic signal)
-resembles alchemy, because the target may not exist. Distinguishing these
-two is the survey's most consequential act.
+The five-rung ladder also lets us compare canine research with other
+communication systems (Section~\ref{sec:feasibility}). Animal studies offer
+examples of referential calls, directional dances, individual labels, and
+compositional sequences. Canine cognition research adds a close account of
+how dogs attend to human gestures and use learned symbols. These examples
+help identify the evidence and experiments that can move each canine
+capability forward; they also make room for open questions about sequence
+structure and dialogue.
 
-The thesis, in one paragraph. A dog's communicative repertoire is rich,
-multimodal, and genuinely informative, but it is, in the technical sense, a
-\emph{signaling system} rather than a \emph{language}. It encodes affect,
-arousal, motivational state, individual identity, and some referential
-content, yet it shows no evidence of the open-ended, recursive, generative
-syntax that human language translation
-presupposes~\cite{hauser2002faculty,chomsky1957syntactic}. Consequently,
-``translating what a dog says'' is, above the level of affect and intent,
-partly a \emph{category error}: there may be no sentence-shaped meaning in
-the signal to recover. This reframes the achievable goal, validated and
-calibrated affect-and-intent inference, and exposes why the field's most
-quotable numbers (``81.5\% accuracy,'' ``94.6\% accuracy'') are, as
-presently defined, close to meaningless: there is no ground-truth intended
-message to score a translation against. We call this the
-\emph{falsifiability problem}, and it is the methodological heart of the
-survey (Section~\ref{sec:eval}).
+The thesis is that dogs communicate through a rich, multimodal signaling
+system that carries affect, arousal, motivation, individual identity, and
+some referential information. Current studies offer productive ways to
+measure parts of this system; the evidence base for open-ended, recursive
+syntax and sentence-level translation is still being established~\cite{hauser2002faculty,chomsky1957syntactic}. In one line:
+\emph{recognition is mature, translation has not started}. The reason is not
+that the models are too small. It is that nobody holds an answer key, and the
+field has not settled where one would come from. That makes calibrated affect
+inference a practical goal for this decade and validated intent on natural
+signals the first milestone above it. It also puts accuracy numbers in place:
+classification accuracy describes a defined label set, while a translation
+claim needs an independently observable target message. Section~\ref{sec:eval} develops an evaluation
+protocol around outcomes that can be observed and repeated, and
+Section~\ref{sec:transfer} asks whether the one technology that reads a
+meaning without waiting for words --- the brain--computer interface --- can be
+turned toward dogs at all.
 
-The paper is written from a computer-science and AI standpoint, with
-biology, linguistics, and ethics as supporting witnesses. It contributes a
+The standpoint is computer science and AI; biology, linguistics and ethics
+enter as evidence. The paper contributes a
 tech-stack synthesis and transfer audit
 (Sections~\ref{sec:humanmt}--\ref{sec:transfer}), a feasibility adjudication
 and the ladder (Sections~\ref{sec:feasibility} and~\ref{sec:ladder}), a
 critical audit of commercial ``pet translators'' and the evaluation crisis
 (Section~\ref{sec:products}), a falsifiable benchmark protocol with a reporting
 checklist that turns the audit into something a lab or a vendor can be scored
-against (Section~\ref{sec:protocol}), and an honest distance estimate with a
-research agenda and ethics framework
-(Sections~\ref{sec:distance}--\ref{sec:ethics}). Throughout, we keep two
-registers separate: what is \emph{measured} (peer-reviewed effect sizes,
-model metrics on defined tasks) and what is \emph{claimed} (vendor
-accuracies, press-release superlatives). The gap between those registers
-is, in a real sense, the subject of this paper.
+against (Section~\ref{sec:protocol}), and a distance estimate with a research
+agenda and ethics framework
+(Sections~\ref{sec:distance}--\ref{sec:ethics}). Two registers are kept apart
+throughout: what is \emph{measured} (peer-reviewed effect sizes, model metrics
+on defined tasks) and what is \emph{claimed} (vendor accuracies, press-release
+superlatives). The gap between them is the subject of this paper.
 
 \subsection{How this survey differs}
 Each of the four currents has its own review literature: transfer learning has
@@ -126,8 +134,7 @@ supplies, and what is left open until now.
 \begin{table}[htbp]
 \centering
 \caption{This survey against the review literature it draws on. ``Covers'' and
-``Leaves open'' are our assessment of each work's stated scope, not a verdict
-on its quality; every work listed is cited in the body.}
+``Leaves open'' record each work's stated scope.}
 \label{tab:position}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -151,75 +158,39 @@ Hallucination survey~\cite{ji2023hallucination} & \emph{ACM Comput.\ Surv.}, 202
 \end{tabular}
 \end{table}
 
-\subsection{Method and reference tiers}
+\subsection{Reference tiers and the shape of the corpus}
 \label{sec:method}
-Sources were gathered in November 2026 through structured search of
-scholarly indexes (Google Scholar, Semantic Scholar), preprint servers,
-publisher sites, and project reports, using query families derived from the
-ladder and the tech stack; the documented search log
-(\texttt{sources/search-log.md}) records queries and dates, and
-\texttt{sources/corpus\_stats.py} regenerates every count in
-Section~\ref{sec:method} and Figure~\ref{fig:corpus} from the bibliography
-file itself, writing a per-entry CSV (\texttt{sources/corpus\_stats.csv}) that
-assigns each reference to a year and a thematic group. Inclusion
-required a direct bearing on at least one rung, one pipeline stage, or one
-transfer lesson; vendor marketing without a methodological claim was
-excluded except as an object of audit. Every reference falls into one of
-four tiers: \textbf{T1} peer-reviewed venue papers; \textbf{T2} preprints
-and technical reports, labeled as provisional; \textbf{T3} vendor claims,
-reported \emph{as claims} and never as results; \textbf{T4} journalism and
-industry statistics, used for scale and context only. The tier, not the
-count, determines how much load a citation may bear. This is a narrative
-survey, not a PRISMA systematic review; entries confirmed only via
-secondary indexes should be checked against the primary record before
-reuse.
+Each reference is assigned one of four tiers: \textbf{T1} peer-reviewed venue
+papers; \textbf{T2} preprints and technical reports, labeled as provisional;
+\textbf{T3} vendor claims, reported \emph{as claims} and never as results;
+\textbf{T4} journalism and industry statistics, used for scale and context
+only. The tier, not the count, decides how much load a citation may bear. An
+entry earns its place by bearing on a rung, a pipeline stage, or a transfer
+lesson; vendor material appears only where it is the object being audited.
 
-\subsection{Artifact availability}
-Every number this survey reports about its own corpus is regenerable from the
-repository (\url{https://github.com/mcxiaoxiao/woof2word}): the \LaTeX{}
-sources, the six figures as TikZ with PNG previews,
-\texttt{sources/corpus\_stats.py}, which recomputes the year and thematic
-accounting of Figure~\ref{fig:corpus} from the bibliography file itself and
-writes \texttt{sources/corpus\_stats.csv}, and
-\texttt{sources/search-log.md}, which records the query families and dates
-behind the reference pool. The project page carries the compiled survey and the
-same tables. The repository is under the MIT licence and ships a
-\texttt{CITATION.cff} record, and every audit row in the survey names the
-source it was scored against, so a reader can re-audit Table~\ref{tab:products}
-or Table~\ref{tab:checklist} from the primary literature without asking the
-authors for anything.
-
-\subsection{The shape of the corpus}
-Figure~\ref{fig:corpus} adds up the 260 entries, and the shape carries a
-message of its own. Seven in ten arrive after 2015; the 2020--2023 block alone
-holds 90, which is the foundation-model era in one breath --- self-supervised
-audio encoders, whale and dolphin codas, the soundboard dogs, and the first
-consumer translators all land there. The thematic split is more diagnostic
-still. The human language-technology stack (machine translation and the
-Transformer 36, speech, audio and neural codecs 39, large language models and
-multimodality 32: 107 entries between them) outweighs everything canine
-(48) by more than two to one, and the largest single block is canine
-communication itself, closely followed by the methods that would have to
-transfer to it (transfer learning and evaluation, 43) and by cross-species
-decoding (35), because that is where these methods have been tested on
-non-human signals at all. This
-survey is accordingly engineered rather than ethologically centred: the tools
-come from human language technology, and the dog supplies the signal.
+Figure~\ref{fig:corpus} sums the resulting 285 entries, and the shape carries a
+message of its own. Seven in ten arrive after 2015 and 93 in 2020--2023 alone:
+the foundation-model era in one breath --- self-supervised audio encoders,
+whale and dolphin codas, the soundboard dogs, and the first consumer
+translators all land there. The thematic split is more diagnostic. The human
+language-technology stack outweighs everything canine by more than two to one,
+114 entries against 50, and the largest single group is transfer, evaluation
+and machine-learning methods, not anything about dogs. This survey is
+therefore an engineering audit with a biological subject: the tools come from
+human language technology, and the dog supplies the signal.
 
 \begin{figure}[htbp]
 \centering
 \resizebox{\textwidth}{!}{\input{figures/fig5_corpus.tex}}
 \caption{The corpus behind this survey. (a) Bibliography entries per year,
-taking the latest year stated in each entry; the 23 entries predating 2001
-(Shannon, Chomsky, early machine learning) are counted in the cumulative line
-but not drawn as bars, and 2026 is partial. (b) The same 260 entries in seven
-thematic groups: canine communication, cognition and products, 48; transfer,
-evaluation and ML methods, 43; speech, audio self-supervision and neural
-codecs, 39; machine translation and the Transformer, 36; cross-species decoding
-and bioacoustics, 35; large language models and multimodality, 32; enrichment,
-ethics and population statistics, 27. Both panels are produced by
-\texttt{sources/corpus\_stats.py}, which reads the bibliography itself, so
-every number in the figure is auditable entry by entry and regenerates when
-the bibliography changes.}
+taking the latest year stated in each entry; the 28 entries predating 2001
+(Shannon, Chomsky, early machine learning) enter the cumulative line but not
+the bars, and 2026 is a partial year. (b) The same 285 entries in the seven
+thematic groups of the bibliography: canine communication, cognition and
+products, 50; transfer, evaluation and ML methods, 57; speech, audio
+self-supervision and neural codecs, 39; machine translation and the
+Transformer, 39; cross-species decoding and bioacoustics, 37; large language
+models and multimodality, 36; enrichment, ethics and population statistics,
+27.}
 \label{fig:corpus}
 \end{figure}

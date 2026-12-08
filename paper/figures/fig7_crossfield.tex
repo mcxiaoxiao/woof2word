@@ -1,0 +1,36 @@
+% Three neighboring fields contribute complementary methods to canine decoding.
+\begin{tikzpicture}[x=1cm,y=1cm,
+  source/.style={rectangle, rounded corners=4pt, draw=#1!65!black,
+    fill=#1!18, text=ink, align=left, text width=5.35cm,
+    minimum height=1.25cm, inner sep=7pt, font=\scriptsize},
+  target/.style={rectangle, rounded corners=5pt, draw=ink!45,
+    fill=cream, text=ink, align=center, text width=4.7cm,
+    minimum height=2.15cm, inner sep=8pt, font=\small\bfseries},
+  validation/.style={rectangle, rounded corners=4pt, draw=sagedeep,
+    fill=sage!20, text=ink, align=center, text width=4.7cm,
+    minimum height=0.85cm, inner sep=6pt, font=\scriptsize\bfseries},
+  arr/.style={-{Stealth[length=2mm]}, thick, ink!55}
+]
+\node[source=skydeep] (mt) at (3.0,4.0) {
+  \textbf{Machine translation}\\
+  1954 demo $\rightarrow$ 1966 evaluation $\rightarrow$\\
+  Transformer-era systems\\
+  Design lessons: task, data, evaluation};
+\node[source=sagedeep] (bci) at (3.0,2.2) {
+  \textbf{Brain--computer interfaces}\\
+  Transfer to new people $+$ repeated use\\
+  Lessons: calibration and session stability};
+\node[source=pawdeep] (bio) at (3.0,0.4) {
+  \textbf{Bioacoustics}\\
+  NatureLM-audio $+$ dog-specific Dog2vec\\
+  Design lessons: shared and species-specific representations};
+\node[target] (design) at (10.4,2.2) {
+  \textbf{Redesign the research unit}\\[3pt]
+  sound $+$ scene $+$ individual\\
+  $+$ observed behavior};
+\node[validation] (test) at (10.4,0.4) {Validate across dogs $\times$ scenes $\times$ time};
+\draw[arr] (mt.east) -- ([yshift=0.62cm]design.west);
+\draw[arr] (bci.north east) -- (design.west);
+\draw[arr] (bio.east) -- ([yshift=-0.62cm]design.west);
+\draw[arr,sagedeep] (design.south) -- (test.north);
+\end{tikzpicture}

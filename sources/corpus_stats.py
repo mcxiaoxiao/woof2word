@@ -59,6 +59,8 @@ GROUP_OF_HEADER = {
         "Speech, audio self-supervision & neural codecs",
     "Pretraining, LLMs, multimodality": "Large language models & multimodality",
     "Transfer, evaluation, grounding": "Transfer, evaluation & ML methods",
+    "Brain-computer interfaces & neural communication":
+        "Transfer, evaluation & ML methods",
     "ML methods & foundations": "Transfer, evaluation & ML methods",
     "Ethics & governance": "Enrichment, ethics & population statistics",
     "Population & ownership statistics": "Enrichment, ethics & population statistics",

@@ -13,61 +13,96 @@ ground truth, and its own distance from the present
 \centering
 \resizebox{\textwidth}{!}{\input{figures/fig1.tex}}
 \caption{\textbf{The translation ladder.} Current consumer products and most
-machine-learning work occupy \rung{Rung 2} (affect classification);
-controlled soundboard studies reach \rung{Rung 3} (referential intent) but
-only by supplying a human-designed symbol set. The dashed boundary marks the
-\emph{semantic gap}: above it, the dog's natural signal lacks the recursive,
-generative syntax that sentence-level translation presupposes, so the target
-becomes possibly ill-posed rather than merely hard.}
+machine-learning work concentrate on \rung{Rung 2} (affect classification);
+controlled soundboard studies provide early evidence relevant to \rung{Rung 3}
+through choices among trained, human-designed symbols. The dashed boundary
+marks a change in the evidence required: mapping natural signals to goals or
+words calls for independently observed outcomes and validation across dogs
+and contexts.}
 \label{fig:ladder}
 \end{figure}
 
+The ladder is easiest to use if it is read as a list of sentences rather than
+a list of abilities. Every system on this market, whatever it reports on
+screen, is asserting one of five sentences about a dog. The height of a rung
+measures difficulty, not anyone's attainment: no system has climbed further
+than rung~2 on natural signals. What separates the rungs is the distance
+between the sentence and the nearest observation that could overturn it.
+
 \textbf{Rung 1, signal detection and segmentation}, asks only whether there
-is a vocalization, where it begins and ends, and who produced it. This is a
-classical detection problem with objective ground truth, and it is
-essentially solved: bioacoustic detectors segment and attribute calls
-reliably~\cite{ghani2023perch,hagiwara2023aves}, and individual
-identification from bark acoustics is above
-chance~\cite{molnar2006discriminate}. Nothing about Rung 1 requires
-understanding.
+is a vocalization, where it begins and ends, and who produced it. The
+sentence is \emph{``that is my dog, not the neighbour's''}. This is a
+classical detection problem with objective ground truth: the footage already
+knows which animal was in the room, so the check costs nothing and requires
+no interpretation. It is a mature measurement task in controlled settings:
+bioacoustic detectors segment and
+attribute calls reliably~\cite{ghani2023perch,hagiwara2023aves}, and
+individual identification from bark acoustics is above
+chance~\cite{molnar2006discriminate}. The check needs signal localization and
+a source label, and nothing else.
 
 \textbf{Rung 2, affect and arousal classification}, maps a signal to a small
-set of affective categories or to continuous arousal/valence dimensions.
-This is where nearly all commercial ``translators'' live and where the
+set of affective categories or to continuous arousal/valence dimensions. The
+sentence is \emph{``it is worked up''}. The check is nearly as cheap: isolate
+the dog for ten minutes, or put the vacuum cleaner in the room, and watch the
+heart rate and the latency to settle. Arousal is a quantity that can be
+measured rather than argued about, which is why this rung is both falsifiable
+and genuinely useful for welfare monitoring. This is also where nearly all
+commercial ``translators'' live and where the
 peer-reviewed ML literature is strongest, because the labels are
 human-perceived emotions or eliciting contexts that annotators can agree
-on~\cite{pongracz2006acoustic,icassp2018dogbark,sci2022explainable}. Rung 2
-is falsifiable and genuinely useful for welfare monitoring. Its limit is
-that an emotion label is not a sentence; rendering ``fearful'' as ``I am
-scared of the vacuum'' adds narrative the signal never contained.
+on~\cite{pongracz2006acoustic,icassp2018dogbark,sci2022explainable}. Its limit
+is that an emotion label is not a sentence about the world; rendering
+``fearful'' as ``I am scared of the vacuum'' adds narrative the signal never
+contained, and the step from \emph{how} the dog feels to \emph{what} the
+feeling is about is rung~3, not a better classifier.
 
 \textbf{Rung 3, intent and context inference}, asks what the dog is trying
 to do, given the surrounding context, and requires multimodal fusion and a
-model of the dog's goals. Soundboard studies provide the cleanest evidence,
-because the button press makes the intent explicit and
-checkable~\cite{bastos2024plos,bastos2024scirep}, but the symbol set is
-human-designed and trained. Rung 3 on natural signals is far less developed
-and much harder to validate.
+model of the dog's goals. The sentence is \emph{``it wants to go out''}, and
+the check is to open the door: a dog that walks to the yard was telling the
+truth, a dog that turns to the food bowl was hungry. The dog's next action
+grades the machine's sentence, which is what makes this rung falsifiable in
+principle and rarely tested in practice. Soundboard studies provide a
+controlled route for exploring it: presses yield observable choices among
+trained, human-designed symbols~\cite{bastos2024plos,bastos2024scirep}. The presses test choices inside a learned
+vocabulary. Spontaneous vocalization is the open case, and
+Section~\ref{sec:protocol} says what would close it: independent behavioral
+outcomes, across dogs and settings.
 
-\textbf{Rung 4, referential semantics}, would map a spontaneous canine
-signal to a specific referent without human-supplied symbols. Receptive
+The line between rungs~3 and~4 is not difficulty but authorship: at rung~3
+the machine infers a goal that a human would infer anyway from the scene,
+whereas at rung~4 the claim is that the dog itself put a symbol into the
+exchange. \textbf{Rung 4, referential semantics}, would map a spontaneous canine
+signal to a specific referent without human-supplied symbols. The sentence is
+\emph{``it wants the frisbee''}, and the only check worth having is
+generalisation: teach ``frisbee'', ``ball'', ``want'' and ``no'' separately,
+never the pairing ``frisbee + want'', and see whether the untaught combination
+survives. Getting it right would show the dog recombining symbols; getting
+only the taught pairings right would show it reciting frequencies. Receptive
 studies show dogs can understand such
 mappings~\cite{kaminski2004rico,pilley2011chaser}, but a productive, open
 referential vocabulary in natural dog communication has not been
 demonstrated. This is the first rung where the translation framing strains:
 there may be no stable symbol-to-referent dictionary to recover.
 
-\textbf{Rung 5, open-ended dialogue}, is the folkloric dream: free,
-generative, two-way conversation. It presupposes a recursive generative
-grammar on the canine side, and the evidence of graded affective signals,
-linear associative combinations, and no demonstrated syntax gives no
-support for that presupposition. Rung 5 is therefore not merely distant; in
-its strong form it is possibly ill-posed. A weaker engineered version,
-structured human-to-dog input via soundboards with the dog responding
-through trained symbols, is conceivable and already nascent.
+\textbf{Rung 5, open-ended dialogue}, is free, generative, two-way
+conversation: you say ``it's too hot today'' and the dog returns something you
+can take up. The sentence has no check. There is no independent record of an
+intended utterance to score against, so this rung admits no accuracy figure,
+only a rejection test (Section~\ref{sec:protocol}). Progress toward it
+depends on what future studies establish
+about canine sequence structure and the conditions under which dogs use
+signals compositionally. Current work offers a nearer experimental route:
+structured human-to-dog input via soundboards, followed by measurement of the
+dog's response. These studies can clarify which interaction patterns are
+repeatable and how a system should adapt to an individual animal.
 
 The ladder turns a broad claim into answerable questions: which capability
 does a system perform, what ground truth supports it, and how well does it
-generalize under a stated evaluation? It also explains the market's gap
-between Rung-2 demonstrations and Rung-5 product language. The survey uses
-these five capabilities to organize the evidence and evaluate the claims.
+generalize under a stated evaluation? It also gives researchers and the
+public a shared way to describe what current products and studies can do.
+Read against the published record it sorts the field into two halves: the
+rungs where someone is in a position to say the machine is wrong, and the rungs
+where no one is. The first two have measurements; the last two have none, and
+the third is where the argument is.

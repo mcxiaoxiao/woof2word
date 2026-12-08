@@ -2,23 +2,35 @@
 \label{sec:pipeline}
 \label{sec:crossspecies}
 
-If genuine translation were possible, what would the system look like? We
-decompose it into four stages, encoding, structure discovery, semantic
-grounding, and interactive validation, and read the flagship cross-species
-projects as evidence for each. The stages are a loop rather than a
-waterfall: validation feeds back into grounding, which constrains structure,
-which shapes the encoder. Table~\ref{tab:milestones} places the milestones
-on a timeline.
+A communication-decoding pipeline can connect four stages: encoding,
+structure discovery, semantic grounding, and interactive validation. We read
+flagship cross-species projects as examples of how each stage is developing.
+The stages form a loop: validation informs grounding, grounding guides
+structure discovery, and both shape the encoder. Table~\ref{tab:milestones}
+places the milestones on a timeline.
 
-\textbf{Encoding} is the mature front. AVES adapts the HuBERT/wav2vec
-paradigm to animal sound~\cite{hagiwara2023aves}; NatureLM-audio extends this
-to an audio--language foundation model that detects, captions, and generates
-animal sounds~\cite{robinson2024naturelm}; Perch shows a single encoder can
-serve many taxa~\cite{ghani2023perch}; and BEANS, BirdSet, and OpenBEATs give
-these encoders a common, measured evaluation
-surface~\cite{hagiwara2023beans,openbeats2025}. For dogs, a strong Rung~1--2
-encoder is available off the shelf; the bottleneck is labels and semantics,
-not representation quality.
+\textbf{The input, first.} This pipeline is drawn around sound because sound
+is the cheapest channel to capture --- a phone on a counter, a microphone on a
+collar, decades of audio infrastructure --- and not because the dog talks in
+sound. The dog is a visual and olfactory animal that argues with its body, and
+in the moment it is actually doing something --- walking to the door, taking
+the leash, laying its head on your knee --- it is usually
+silent~\cite{quaranta2007tail,waller2013dogfacs}. An audio-centred literature
+therefore says more about our instruments than about the animal's message, and
+the protocol of Section~\ref{sec:protocol} is built to break the bias: record
+what the dog does next instead of asking what it said.
+
+\textbf{Encoding} is advancing through shared and species-aware models. AVES
+adapts the HuBERT/wav2vec paradigm to animal sound~\cite{hagiwara2023aves};
+NatureLM-audio brings bioacoustics into an audio--language foundation
+model~\cite{robinson2024naturelm}; Perch shows a single encoder can serve
+many taxa~\cite{ghani2023perch}; and BEANS, BirdSet, and OpenBEATs provide
+common evaluation settings~\cite{hagiwara2023beans,openbeats2025}. In canine
+research, human-speech self-supervised representations support recognition,
+breed, gender, and context tasks~\cite{abzaliev2024bark}, while Dog2vec learns
+dog-specific vocal representations for bark-type recognition and sound-event
+detection~\cite{dog2vec2025}. The next studies can pair these representations
+with context, individual identity, and repeated behavioral outcomes.
 
 \textbf{Structure discovery} is where the flagship projects have produced
 their most cited results. Project CETI's analysis of 8{,}719 sperm-whale
@@ -28,22 +40,23 @@ distinguishable forms nearly tenfold~\cite{sharma2024whale}. The 2022 program
 paper lays out the ambition~\cite{andreas2022ceti}, the 2025 WhAM model
 learns to complete and generate whale-like codas~\cite{wham2025}, and a
 late-2025 preprint proposes a translative model of whale
-vocalization~\cite{arxiv2025whaletrans}. Yet the investigators are careful:
-the alphabet describes how signals are \emph{built}, not what they
-\emph{mean}. Google's DolphinGemma takes the language-model route directly,
+vocalization~\cite{arxiv2025whaletrans}. CETI's own claim is narrower than
+the headline: the alphabet is an account of signal \emph{form} and a starting
+point for testing how forms relate to context and behavior. Google's
+DolphinGemma takes the language-model route directly,
 a roughly 400-million-parameter Gemma-based model with a SoundStream
 tokenizer, trained on four decades of Atlantic spotted dolphin recordings,
 that predicts the next sound as an LLM predicts the next
 token~\cite{google2025dolphingemma}. The Earth Species Project's 2026
-zebra-finch model (ZF-AIM) goes further, detecting, predicting, and
-generating calls in real time and engaging birds in turn-taking
-exchanges~\cite{esp2026finch}. The lesson for dogs is double-edged: the
-methods are species-agnostic, but the structure they find is statistical,
-and predicting the next sound is not understanding it. Yovel and others
-warn that such models may cluster calls by acoustic similarity while
-missing meaning entirely~\cite{yovel2025critique}. For a repertoire as
-graded and context-bound as the dog's, the prior probability of a clean
-combinatorial alphabet is lower than for whale codas or birdsong.
+zebra-finch model (ZF-AIM) goes further, detecting, predicting and generating
+calls in real time and engaging birds in turn-taking exchanges; it is a
+preprint, and it is cited as
+one~\cite{esp2026finch}. The methods are species-agnostic; the structure they
+find is statistical, and predicting the next sound is not understanding it.
+Yovel names the failure mode: such models cluster calls by acoustic similarity
+and can miss meaning entirely~\cite{yovel2025critique}. A repertoire as graded
+and context-bound as the dog's makes a clean combinatorial alphabet the
+unlikely finding rather than the expected one.
 
 \textbf{Grounding} ties a signal to the world: the eliciting context, the
 subsequent behavior, the objects in view, the social partner. Dogs are
@@ -54,10 +67,9 @@ consequent action form a triangulated, checkable
 mapping~\cite{bastos2024plos,bastos2024scirep}. The Wild Dolphin Project's
 CHAT system does the analogous thing underwater, pairing a synthetic
 whistle with a coveted object so the dolphin can request it by
-name~\cite{google2025dolphingemma}. The general principle, ground symbols
-through interaction and consequence rather than passive correlation, is the
-field's most important methodological insight, and exactly what consumer
-bark-to-sentence apps lack.
+name~\cite{google2025dolphingemma}. The principle fits in one clause: ground
+symbols through interaction and consequence, not through passive correlation.
+Consumer bark-to-sentence apps do the opposite.
 
 \textbf{Validation} closes the loop: does the animal treat the model's
 output as meaningful? The gold standard is the playback experiment, used
@@ -65,8 +77,9 @@ for decades to establish referential alarm calls, with ESP's interactive
 finch work and CHAT as modern model-driven versions. For dogs, the loop
 would infer an intent, emit a candidate signal or action, and test whether
 the dog's behavior confirms the inference, with the experimenter blind to
-the model's guess to avoid Clever-Hans contamination. No consumer product
-does this; it is the dividing line between science and entertainment.
+the model's blind, which is what keeps Clever Hans out of the loop. No
+consumer product does this, and that absence is the dividing line between
+science and entertainment.
 
 Reading the cross-species literature through the ladder, three things
 transfer to dogs: the self-supervised encoders, the structure-discovery
@@ -84,8 +97,7 @@ needed and where almost no commercial effort is directed.
 \centering
 \caption{Selected milestones in cross-species decoding. Type: R =
 peer-reviewed structure result; M = generative / foundation model; I =
-interactive grounding protocol; P = consumer product. These advance the
-toolbox; none yet delivers validated sentence-level translation.}
+interactive grounding protocol; P = consumer product.}
 \label{tab:milestones}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -101,7 +113,8 @@ toolbox; none yet delivers validated sentence-level translation.}
 2023 & AVES; BEANS~\cite{hagiwara2023aves,hagiwara2023beans} & M & animal-sound SSL encoder + benchmark \\
 2024 & whale phonetic alphabet~\cite{sharma2024whale} & R & combinatorial coda structure (form, not meaning) \\
 2024 & soundboard studies~\cite{bastos2024plos,bastos2024scirep} & R/I & canine word comprehension + intentional combination \\
-2024 & NatureLM-audio~\cite{robinson2024naturelm} & M & audio--language foundation model \\
+2025 & NatureLM-audio~\cite{robinson2024naturelm} & M & audio--language foundation model for bioacoustics \\
+2025 & Dog2vec~\cite{dog2vec2025} & M & dog-specific self-supervised vocal representation \\
 2025 & DolphinGemma + CHAT~\cite{google2025dolphingemma} & M/I & sequence model + object-grounded interaction \\
 2025 & WhAM~\cite{wham2025} & M & generative whale-coda model \\
 2026 & ZF-AIM finch interaction~\cite{esp2026finch} & I & real-time turn-taking with a songbird \\

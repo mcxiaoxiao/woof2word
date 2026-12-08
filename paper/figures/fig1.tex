@@ -13,6 +13,8 @@
     inner sep=4pt, font=\sffamily\scriptsize\bfseries, text=rosedeep, align=center},
   tag/.style={rounded corners=4pt, fill=white, draw=sagedeep, line width=0.7pt,
     inner sep=3pt, font=\sffamily\scriptsize\bfseries, text=sagedeep, align=center},
+  explore/.style={rounded corners=4pt, fill=gold!18, draw=gold!60!black, line width=0.7pt,
+    inner sep=3pt, font=\sffamily\scriptsize\bfseries, text=gold!60!black, align=center},
   snd/.style={font=\sffamily\tiny\itshape, text=ink!58, align=center},
 ]
   \def\sw{2.8}
@@ -65,17 +67,17 @@
   % --- in-step foothold tags ---
   \node[tag] (youare) at (1.5*\sw, 0.72)
     {{\footnotesize\faPaw}\;YOU ARE HERE};
-  \node[snd] at (2.5*\sw, 1.20)
-    {soundboards reach here\\ (with trained symbols)};
+  \node[explore] at (2.5*\sw, 1.20) {EXPLORING};
+  \node[snd] at (2.5*\sw, 0.74) {trained button choices};
 
   % --- the observer, on the ground, looking up ---
   \node[text=pawdeep, font=\fontsize{14}{14}\selectfont] at (-1.00,0.21) {\faDog};
   \node[font=\sffamily\tiny, text=ink!62, align=center, anchor=south]
-    at (-1.00,0.72) {15{,}000 years\\ of cohabitation};
+    at (-1.00,0.72) {14{,}000 years\\ of cohabitation};
 
   % --- semantic gap label (left margin) ---
   \node[pill] at (-1.55, \gy)
-    {THE SEMANTIC GAP\\[1pt]\mdseries no generative grammar\\ to translate};
+    {THE SEMANTIC GAP\\[1pt]\mdseries no validated mapping\\ from signal to words};
 
   % --- direction cue in the outer margin, clear of every step ---
   \draw[->, ink!50, line width=0.8pt] (5*\sw+0.55, 0.15)

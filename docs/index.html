@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>woof2word · The Canine Rosetta Stone</title>
-<meta name="description" content="A five-rung survey of canine communication decoding, its evidence, and how each claim can be tested. 37 pages, 260 references.">
+<meta name="description" content="A five-rung survey of canine communication decoding, its evidence, and how each claim can be tested. 41 pages, 285 references.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
@@ -103,6 +103,8 @@
   .rung .txt{flex:1}
   .rung .txt b{font-size:1.1rem}
   .rung .txt span{display:block; color:var(--ink-soft); font-weight:600; font-size:.92rem}
+  .rung .txt .said{font-family:var(--display); font-style:italic; font-weight:600; font-size:1rem;
+    color:var(--ink); margin-top:3px; letter-spacing:-.01em}
   .rung .stat{font-weight:800; font-size:.85rem; padding:5px 12px; border-radius:999px; white-space:nowrap}
   .r1 .n{background:var(--sky-deep)} .r1 .stat{background:#e7f1fa; color:var(--sky-deep)}
   .r2 .n{background:var(--sage-deep)} .r2 .stat{background:#e9f3ec; color:var(--sage-deep)}
@@ -113,13 +115,16 @@
   .here-tag{position:absolute; top:-12px; right:18px; background:var(--sage-deep); color:#fff;
     font-weight:800; font-size:.7rem; padding:4px 13px; border-radius:999px; letter-spacing:.06em;
     box-shadow:0 4px 12px rgba(78,124,89,.28)}
-  .gap{max-width:720px; margin:14px auto; text-align:center; border-top:2px dashed var(--rose-deep);
-    position:relative; padding-top:12px}
+  .gap{flex:0 0 auto; width:100%; max-width:720px; margin:8px auto; text-align:center;
+    border-top:2px dashed var(--rose-deep); position:relative; padding-top:12px; z-index:1}
   .gap span{display:inline-block; background:var(--cream); padding:0 14px; color:var(--rose-deep);
     font-weight:800; font-size:.9rem; transform:translateY(-26px)}
   .gap small{display:block; color:var(--ink-soft); font-weight:600; margin-top:-14px}
   .gap::after{content:"🦴"; position:absolute; top:-27px; right:7%; font-size:1.25rem; opacity:.9;
     animation:bob 3.6s ease-in-out infinite}
+  .explore-tag{position:absolute; top:-12px; right:18px; background:#fff8df; color:#725b16;
+    border:1px solid #caa53d; font-weight:800; font-size:.68rem; padding:4px 11px;
+    border-radius:999px; letter-spacing:.04em; box-shadow:0 4px 12px rgba(154,125,30,.18)}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-8deg)} 50%{transform:translateY(-7px) rotate(6deg)}}
 
   /* answer cards */
@@ -160,6 +165,7 @@
   .transfer-arrow{text-align:center; color:var(--sage-deep); font-size:1.3rem; font-weight:900; margin:8px 0 6px}
   .transfer-band{background:#e9f3ec; border:1.5px solid var(--sage-deep); color:var(--sage-deep); border-radius:14px;
     padding:12px 14px; text-align:center; font-weight:800; font-size:.9rem}
+  .blocker-band{background:#fbe7ea; border-color:var(--rose-deep); color:var(--rose-deep)}
   .audit{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:24px}
   .audit h3{margin:0 0 10px; font-family:var(--body); font-size:1.02rem; font-weight:800; letter-spacing:-.01em}
   .audit .yes h3{color:var(--sage-deep)} .audit .no h3{color:var(--rose-deep)}
@@ -265,8 +271,8 @@
 <!-- STATS -->
 <div class="wrap">
   <div class="stats" role="list" aria-label="Survey statistics" data-i18n-aria="statsAria">
-    <div class="stat-item" role="listitem"><div class="num n1">37</div><div class="lbl" data-i18n="stPages">pages</div></div>
-    <div class="stat-item" role="listitem"><div class="num n2">260</div><div class="lbl" data-i18n="stRefs">references</div></div>
+    <div class="stat-item" role="listitem"><div class="num n1">41</div><div class="lbl" data-i18n="stPages">pages</div></div>
+    <div class="stat-item" role="listitem"><div class="num n2">285</div><div class="lbl" data-i18n="stRefs">references</div></div>
     <div class="stat-item" role="listitem"><div class="num n3">15</div><div class="lbl" data-i18n="stTables">comparison tables</div></div>
     <div class="stat-item" role="listitem"><div class="num n4">6</div><div class="lbl" data-i18n="stFigs">figures</div></div>
   </div>
@@ -277,16 +283,16 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 data-i18n="ladderTitle">The Translation Ladder</h2>
-      <p data-i18n="ladderSub">"Translating a dog" is five capabilities of increasing difficulty. Today we stand on Rung 2.</p>
+      <p data-i18n="ladderSub">Read each rung as the sentence the machine hands the owner. The height is how hard that sentence is to earn, not what anyone has achieved.</p>
     </div>
     <div class="ladder">
-      <div class="rung r1"><div class="n">1</div><div class="txt"><b data-i18n="r1t">Signal</b><span data-i18n="r1s">detection &amp; segmentation</span></div><span class="mark" aria-hidden="true">🐶</span><div class="stat" data-i18n="r1stat">solved</div></div>
-      <div class="rung r2 here"><span class="here-tag" data-i18n="here">YOU ARE HERE 🐾</span><div class="n">2</div><div class="txt"><b data-i18n="r2t">Affect</b><span data-i18n="r2s">emotion / arousal class</span></div><span class="mark" aria-hidden="true">🐾</span><div class="stat" data-i18n="r2stat">shipping</div></div>
-      <div class="rung r3"><div class="n">3</div><div class="txt"><b data-i18n="r3t">Intent</b><span data-i18n="r3s">goal + context inference</span></div><span class="mark" aria-hidden="true">🦴</span><div class="stat" data-i18n="r3stat">emerging</div></div>
-      <div class="rung r4"><div class="n">4</div><div class="txt"><b data-i18n="r4t">Reference</b><span data-i18n="r4s">symbol → object</span></div><span class="mark" aria-hidden="true">🧸</span><div class="stat" data-i18n="r4stat">unproven</div></div>
-      <div class="rung r5"><div class="n">5</div><div class="txt"><b data-i18n="r5t">Dialogue</b><span data-i18n="r5s">open-ended exchange</span></div><span class="mark" aria-hidden="true">💬</span><div class="stat" data-i18n="r5stat">ill-posed?</div></div>
+      <div class="rung r1"><div class="n">1</div><div class="txt"><b data-i18n="r1t">Signal</b><span data-i18n="r1s">detection &amp; segmentation</span><span class="said" data-i18n="r1said">“that is my dog, not the neighbour’s”</span></div><span class="mark" aria-hidden="true">🐶</span><div class="stat" data-i18n="r1stat">established</div></div>
+      <div class="rung r2 here"><span class="here-tag" data-i18n="here">YOU ARE HERE 🐾</span><div class="n">2</div><div class="txt"><b data-i18n="r2t">Affect</b><span data-i18n="r2s">emotion / arousal class</span><span class="said" data-i18n="r2said">“it is very worked up”</span></div><span class="mark" aria-hidden="true">🐾</span><div class="stat" data-i18n="r2stat">current focus</div></div>
+      <div class="gap"><span data-i18n="gapTitle">↑ THE SEMANTIC GAP ↑</span><small data-i18n="gapSub">beyond affect labels, natural signals lack a validated mapping to goals or words</small></div>
+      <div class="rung r3"><span class="explore-tag" data-i18n="exploring">UNDER EXPLORATION</span><div class="n">3</div><div class="txt"><b data-i18n="r3t">Intent</b><span data-i18n="r3s">goal + context inference</span><span class="said" data-i18n="r3said">“it wants to go out”</span></div><span class="mark" aria-hidden="true">🦴</span></div>
+      <div class="rung r4"><div class="n">4</div><div class="txt"><b data-i18n="r4t">Reference</b><span data-i18n="r4s">symbol → object</span><span class="said" data-i18n="r4said">“it wants the frisbee”</span></div><span class="mark" aria-hidden="true">🧸</span><div class="stat" data-i18n="r4stat">unproven</div></div>
+      <div class="rung r5"><div class="n">5</div><div class="txt"><b data-i18n="r5t">Dialogue</b><span data-i18n="r5s">open-ended exchange</span><span class="said" data-i18n="r5said">“you ask, it answers”</span></div><span class="mark" aria-hidden="true">💬</span><div class="stat" data-i18n="r5stat">no answer key</div></div>
     </div>
-    <div class="gap"><span data-i18n="gapTitle">↑ THE SEMANTIC GAP ↑</span><small data-i18n="gapSub">above this line, the dog's natural signal has no generative grammar to translate</small></div>
   </div>
 </section>
 
@@ -295,11 +301,12 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 data-i18n="ansTitle">So… how far?</h2>
+      <p data-i18n="answerSummary">Today's evidence reaches signal detection and selected affect labels (Rungs 1–2); button studies are exploring intent. In one line: recognition is mature, translation has not started. The gap is not model size — it is that nobody holds an answer key.</p>
     </div>
     <div class="cards">
       <div class="card c1"><span class="mark" aria-hidden="true">🐾</span><div class="big" data-i18n="c1big">2–4 yrs</div><h3 data-i18n="c1t">Affect, validated</h3><p data-i18n="c1p">A calibrated stress, pain, or welfare monitor is within reach and could support day-to-day care decisions.</p></div>
-      <div class="card c2"><span class="mark" aria-hidden="true">🦴</span><div class="big" data-i18n="c2big">~2030+</div><h3 data-i18n="c2t">Intent, grounded</h3><p data-i18n="c2p">Soundboards give a foothold. Validated natural-signal intent needs a decade of data &amp; protocols.</p></div>
-      <div class="card c3"><span class="mark" aria-hidden="true">💬</span><div class="big" data-i18n="c3big">maybe never</div><h3 data-i18n="c3t">Open dialogue</h3><p data-i18n="c3p">Current evidence has yet to establish the compositional signal structure open dialogue would require. Model scale alone cannot settle this biological question.</p></div>
+      <div class="card c2"><span class="mark" aria-hidden="true">🦴</span><div class="big" data-i18n="c2big">under study</div><h3 data-i18n="c2t">Intent, under exploration</h3><p data-i18n="c2p">Button studies test choices among trained symbols. Mapping natural signals to goals needs independent outcomes and validation across dogs and contexts.</p></div>
+      <div class="card c3"><span class="mark" aria-hidden="true">💬</span><div class="big" data-i18n="c3big">open question</div><h3 data-i18n="c3t">Dialogue, unresolved</h3><p data-i18n="c3p">Current studies have not established the compositional signal structure needed for open-ended exchange. Model scale alone cannot supply that evidence.</p></div>
     </div>
   </div>
 </section>
@@ -308,13 +315,45 @@
 <section id="feasibility">
   <div class="wrap">
     <div class="sec-head">
-      <h2 data-i18n="feasTitle">Alchemy, flight, or perpetual motion?</h2>
-      <p data-i18n="feasSub">We don't assume the destination exists. Three historical templates adjudicate each rung.</p>
+      <h2 data-i18n="feasTitle">What does the evidence support?</h2>
+      <p data-i18n="feasSub">Each capability needs an observable task, a relevant baseline, and validation across dogs or settings.</p>
     </div>
     <div class="cards">
-      <div class="card f1"><div class="big" data-i18n="f1big">Rungs 1–4</div><h3 data-i18n="f1t">Flight — hard but real</h3><p data-i18n="f1p">Declared impossible, yet sound physics. Existence proofs already in hand: vervet alarms, bee dances, dolphin whistles, canine word use.</p></div>
-      <div class="card f2"><div class="big" data-i18n="f2big">Rung 5</div><h3 data-i18n="f2t">Alchemy — a category error?</h3><p data-i18n="f2p">Open-ended sentence translation of a non-linguistic signal. The target may not exist; effort and scale alone won't reach it.</p></div>
-      <div class="card f3"><div class="big" data-i18n="f3big">None</div><h3 data-i18n="f3t">Perpetual motion — ruled out?</h3><p data-i18n="f3p">No conservation law forbids interspecies understanding. Nothing here is provably impossible.</p></div>
+      <div class="card f1"><div class="big" data-i18n="f1big">Rungs 1–3</div><h3 data-i18n="f1t">Tasks with observable outputs</h3><p data-i18n="f1p">Signal and affect classification use measurable labels. Soundboard studies test choices among trained symbols under controlled conditions.</p></div>
+      <div class="card f2"><div class="big" data-i18n="f2big">Rungs 4–5</div><h3 data-i18n="f2t">Evidence still incomplete</h3><p data-i18n="f2p">Claims about spontaneous reference and open-ended dialogue need independent ground truth and reproducible sequence structure.</p></div>
+      <div class="card f3"><div class="big" data-i18n="f3big">Every rung</div><h3 data-i18n="f3t">State the evaluation contract</h3><p data-i18n="f3p">Report the target, error signal, baseline, calibration, and generalization across dogs and settings.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BCI -->
+<section id="bci">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="bciTitle">Could a brain–computer interface do this?</h2>
+      <p data-i18n="bciSub">Possible, and nearer than the phrase suggests — for reasons that have nothing to do with dogs being mysterious. Three layers, checked separately.</p>
+    </div>
+    <div class="cards">
+      <div class="card c1"><span class="mark" aria-hidden="true">🐾</span><div class="big" data-i18n="bci1big">Hardware</div><h3 data-i18n="bci1t">Green, and already old</h3><p data-i18n="bci1p">Awake, unrestrained fMRI in pet dogs is a trained routine, and epileptic pet dogs have carried intracranial electrodes through a year of continuous recording at home. No published program has used one to ask the dog what it wanted to say.</p></div>
+      <div class="card c2"><span class="mark" aria-hidden="true">👀</span><div class="big" data-i18n="bci2big">Paradigm</div><h3 data-i18n="bci2t">Green, but unmeasured</h3><p data-i18n="bci2p">The paradigms that transfer are the ones that ask least: a P300 speller needs attention, a steady-state visual interface needs gaze, and a dog has both in surplus without training. Motor imagery needs obeying a spoken instruction, so it does not transfer. Nobody has run a dog through a speller.</p></div>
+      <div class="card c3"><span class="mark" aria-hidden="true">✅</span><div class="big" data-i18n="bci3big">Ground truth</div><h3 data-i18n="bci3t">Green — and better than human</h3><p data-i18n="bci3p">Human decoding is certified by asking the participant whether the word was the intended one. A dog cannot answer that, but its next action — which door, which bowl, whether it looks back — is an independent record of the same kind, produced free.</p></div>
+    </div>
+    <div class="transfer-band blocker-band" style="margin-top:20px" data-i18n="bciBlocker">the part that would need a skull does not exist in the animal: the speech implants read a cortical speech motor plan, and dogs have no bark plan to read</div>
+    <div class="audit" style="margin-top:22px">
+      <div class="audit-col yes">
+        <h3><span aria-hidden="true">✓</span> <span data-i18n="bciYes">Plausible this decade</span></h3>
+        <ul>
+          <li data-i18n="bciY1">A dog that can answer a question through an interface — a choice, a yes or no, one of two objects.</li>
+          <li data-i18n="bciY2">The button mat already is that interface: 152 dogs, 194,901 presses, non-invasive, wireless, owner-installed. It was simply never called one.</li>
+        </ul>
+      </div>
+      <div class="audit-col no">
+        <h3><span aria-hidden="true">✕</span> <span data-i18n="bciNo">Not available</span></h3>
+        <ul>
+          <li data-i18n="bciN1">A dog whose meanings are transcribed. The missing structure is upstream of the device, so better electrodes do not close it.</li>
+          <li data-i18n="bciN2">Absence of a response is not evidence of absence of content — one in four patients who behave as though unaware produce volitional brain activity on instruction.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -342,7 +381,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 data-i18n="stackTitle">Human translation's toolbox, audited for transfer</h2>
-      <p data-i18n="stackSub">A decade of Transformer-lineage MT supplies the methods. We check which layers survive the jump to non-human signals (paper §2–5, Fig 1).</p>
+      <p data-i18n="stackSub">Rule-based demo (1954) &rarr; ALPAC evaluation (1966) &rarr; parallel corpora (1990) &rarr; attention (2014) &rarr; Transformer (2017). Task, data, architecture and evaluation moved together, and moving together is what widened the task. We audit which layers of the resulting stack survive the jump to non-human signals (paper &sect;2, Fig 2).</p>
     </div>
     <div class="stack-panel">
       <div class="genealogy" role="list" aria-label="Human translation genealogy" data-i18n-aria="geneAria">
@@ -407,10 +446,10 @@
       <h2 data-i18n="figTitle">Six figures from the survey</h2>
     </div>
     <div class="figs">
-      <figure class="fig"><img src="assets/fig5_corpus.png" alt="Left: bar chart of bibliography entries per year from 2002 to 2026 with a cumulative line reaching 260. Right: donut chart of the same 260 references split into seven thematic groups."><figcaption data-i18n="fig1cap">Fig 1 &middot; The corpus behind this survey</figcaption></figure>
-      <figure class="fig"><img src="assets/fig3_genealogy.png" alt="Timeline of the human machine-translation genealogy, 2014 seq2seq to 2023 audio-LLMs, with the transfer band to animal decoding."><figcaption data-i18n="fig2cap">Fig 2 &middot; The human translation / Transformer genealogy</figcaption></figure>
-      <figure class="fig"><img src="assets/fig1_ladder.png" alt="The translation ladder: five ascending rungs, shaded as a staircase, with the semantic gap drawn as a waterline just above Rung 2."><figcaption data-i18n="fig3cap">Fig 3 &middot; The translation ladder &amp; the semantic gap</figcaption></figure>
-      <figure class="fig"><img src="assets/fig6_evidence.png" alt="Grouped bar chart of catalogued falsifiable canine studies and audited consumer products per rung, with the semantic gap shaded to the right."><figcaption data-i18n="fig4cap">Fig 4 &middot; Evidence and claims, rung by rung</figcaption></figure>
+      <figure class="fig"><img src="assets/fig5_corpus.png" alt="Left: bar chart of bibliography entries per year from 2001 to 2026 with a cumulative line reaching 285. Right: donut chart of the same 285 references split into seven thematic groups."><figcaption data-i18n="fig1cap">Fig 1 &middot; The corpus behind this survey</figcaption></figure>
+      <figure class="fig"><img src="assets/fig3_genealogy.png" alt="Timeline of the human translation genealogy from the 1954 demonstration through the 1966 ALPAC report, 1990 statistical MT, attention and the Transformer, with the band where the toolkit has been pointed at animals."><figcaption data-i18n="fig2cap">Fig 2 &middot; The human translation / Transformer genealogy</figcaption></figure>
+      <figure class="fig"><img src="assets/fig7_crossfield.png" alt="Machine translation, brain-computer interfaces, and bioacoustics converge on behaviour-grounded canine research."><figcaption data-i18n="fig3cap">Fig 3 &middot; What the three fields contribute</figcaption></figure>
+      <figure class="fig"><img src="assets/fig1_ladder.png" alt="The translation ladder: five ascending rungs, shaded as a staircase, with the semantic gap drawn as a waterline just above Rung 2 and a dog standing at the foot under the label 14,000 years of cohabitation."><figcaption data-i18n="fig4cap">Fig 4 &middot; The translation ladder &amp; the semantic gap</figcaption></figure>
       <figure class="fig"><img src="assets/fig2_roadmap.png" alt="Capability roadmap 2002 to 2035 with three tracks: affect, intent, and open translation."><figcaption data-i18n="fig5cap">Fig 5 &middot; Capability roadmap, 2002&ndash;2035</figcaption></figure>
       <figure class="fig"><img src="assets/fig4_loop.png" alt="The developmental three-way closed loop between dog, human and model."><figcaption data-i18n="fig6cap">Fig 6 &middot; The developmental closed loop</figcaption></figure>
     </div>
@@ -463,24 +502,36 @@ const I18N = {
     heroSub:"A five-rung survey of canine communication decoding: what current systems can infer, how those claims can be tested, and where the evidence ends.",
     readPaper:"📄 Read the paper", github:"⭐ GitHub",
     ladderTitle:"The Translation Ladder",
-    ladderSub:"\"Translating a dog\" is five capabilities of increasing difficulty. Today we stand on Rung 2.",
-    r1t:"Signal", r1s:"detection & segmentation", r1stat:"solved",
-    r2t:"Affect", r2s:"emotion / arousal class", r2stat:"shipping", here:"YOU ARE HERE 🐾",
-    r3t:"Intent", r3s:"goal + context inference", r3stat:"emerging",
-    r4t:"Reference", r4s:"symbol → object", r4stat:"unproven",
-    r5t:"Dialogue", r5s:"open-ended exchange", r5stat:"ill-posed?",
-    gapTitle:"↑ THE SEMANTIC GAP ↑", gapSub:"above this line, the dog's natural signal has no generative grammar to translate",
+    ladderSub:"Read each rung as the sentence the machine hands the owner. The height is how hard that sentence is to earn, not what anyone has achieved.",
+    r1t:"Signal", r1s:"detection & segmentation", r1said:"“that is my dog, not the neighbour’s”", r1stat:"established",
+    r2t:"Affect", r2s:"emotion / arousal class", r2said:"“it is very worked up”", r2stat:"current focus", here:"YOU ARE HERE 🐾",
+    r3t:"Intent", r3s:"goal + context inference", r3said:"“it wants to go out”", exploring:"UNDER EXPLORATION",
+    r4t:"Reference", r4s:"symbol → object", r4said:"“it wants the frisbee”", r4stat:"unproven",
+    r5t:"Dialogue", r5s:"open-ended exchange", r5said:"“you ask, it answers”", r5stat:"no answer key",
+    gapTitle:"↑ THE SEMANTIC GAP ↑", gapSub:"beyond affect labels, natural signals lack a validated mapping to goals or words",
     ansTitle:"So… how far?",
+    answerSummary:"Today’s evidence reaches signal detection and selected affect labels (Rungs 1–2); button studies are exploring intent. In one line: recognition is mature, translation has not started. The gap is not model size — it is that nobody holds an answer key.",
     c1big:"2–4 yrs", c1t:"Affect, validated", c1p:"A calibrated stress, pain, or welfare monitor is within reach and could support day-to-day care decisions.",
-    c2big:"~2030+", c2t:"Intent, grounded", c2p:"Soundboards give a foothold. Validated natural-signal intent needs a decade of data & protocols.",
-    c3big:"maybe never", c3t:"Open dialogue", c3p:"Current evidence has yet to establish the compositional signal structure open dialogue would require. Model scale alone cannot settle this biological question.",
-    feasTitle:"Alchemy, flight, or perpetual motion?",
-    feasSub:"We don't assume the destination exists. Three historical templates adjudicate each rung.",
-    f1big:"Rungs 1–4", f1t:"Flight — hard but real", f1p:"Declared impossible, yet sound physics. Existence proofs already in hand: vervet alarms, bee dances, dolphin whistles, canine word use.",
-    f2big:"Rung 5", f2t:"Alchemy — a category error?", f2p:"Open-ended sentence translation of a non-linguistic signal. The target may not exist; effort and scale alone won't reach it.",
-    f3big:"None", f3t:"Perpetual motion — ruled out?", f3p:"No conservation law forbids interspecies understanding. Nothing here is provably impossible.",
+    c2big:"under study", c2t:"Intent, under exploration", c2p:"Button studies test choices among trained symbols. Mapping natural signals to goals needs independent outcomes and validation across dogs and contexts.",
+    c3big:"open question", c3t:"Dialogue, unresolved", c3p:"Current studies have not established the compositional signal structure needed for open-ended exchange. Model scale alone cannot supply that evidence.",
+    feasTitle:"What does the evidence support?",
+    feasSub:"Each capability needs an observable task, a relevant baseline, and validation across dogs or settings.",
+    f1big:"Rungs 1–3", f1t:"Tasks with observable outputs", f1p:"Signal and affect classification use measurable labels. Soundboard studies test choices among trained symbols under controlled conditions.",
+    f2big:"Rungs 4–5", f2t:"Evidence still incomplete", f2p:"Claims about spontaneous reference and open-ended dialogue need independent ground truth and reproducible sequence structure.",
+    f3big:"Every rung", f3t:"State the evaluation contract", f3p:"Report the target, error signal, baseline, calibration, and generalization across dogs and settings.",
+    bciTitle:"Could a brain–computer interface do this?",
+    bciSub:"Possible, and nearer than the phrase suggests — for reasons that have nothing to do with dogs being mysterious. Three layers, checked separately.",
+    bci1big:"Hardware", bci1t:"Green, and already old", bci1p:"Awake, unrestrained fMRI in pet dogs is a trained routine, and epileptic pet dogs have carried intracranial electrodes through a year of continuous recording at home. No published program has used one to ask the dog what it wanted to say.",
+    bci2big:"Paradigm", bci2t:"Green, but unmeasured", bci2p:"The paradigms that transfer are the ones that ask least: a P300 speller needs attention, a steady-state visual interface needs gaze, and a dog has both in surplus without training. Motor imagery needs obeying a spoken instruction, so it does not transfer. Nobody has run a dog through a speller.",
+    bci3big:"Ground truth", bci3t:"Green — and better than human", bci3p:"Human decoding is certified by asking the participant whether the word was the intended one. A dog cannot answer that, but its next action — which door, which bowl, whether it looks back — is an independent record of the same kind, produced free.",
+    bciBlocker:"the part that would need a skull does not exist in the animal: speech implants read a cortical speech motor plan, and dogs have no bark plan to read",
+    bciYes:"Plausible this decade", bciNo:"Not available",
+    bciY1:"A dog that can answer a question through an interface — a choice, a yes or no, one of two objects.",
+    bciY2:"The button mat already is that interface: 152 dogs, 194,901 presses, non-invasive, wireless, owner-installed. It was never called one.",
+    bciN1:"A dog whose meanings are transcribed. The missing structure is upstream of the device, so better electrodes do not close it.",
+    bciN2:"Absence of a response is not evidence of absence of content — one in four patients who behave as though unaware produce volitional brain activity on instruction.",
     stackTitle:"Human translation's toolbox, audited for transfer",
-    stackSub:"A decade of Transformer-lineage MT supplies the methods. We check which layers survive the jump to non-human signals (paper §2–5, Fig 1).",
+    stackSub:"Rule-based demo (1954) → ALPAC evaluation (1966) → parallel corpora (1990) → attention (2014) → Transformer (2017). Task, data, architecture and evaluation moved together, and moving together is what widened the task. We audit which layers of the resulting stack survive the jump to non-human signals (paper §2, Fig 2).",
     geneAria:"Human translation genealogy",
     g1n:"seq2seq + attention", g2n:"Transformer", g3n:"BERT / GPT pretrain → LLM", g4n:"NLLB multilingual", g5n:"Whisper / Seamless", g6n:"audio codecs + audio-LLM",
     transferBand:"transfer to animal decoding: AVES · NatureLM-audio · Perch · BEANS · CETI / DolphinGemma",
@@ -497,7 +548,7 @@ const I18N = {
     quoteInit:"“…”",
     disclaimer:"The meter is a (real) Rung-2 emotion estimate. The sentence is a story added afterwards — never measured against the dog. That gap is the whole paper.",
     figTitle:"Six figures from the survey",
-    fig1cap:"Fig 1 · The corpus behind this survey", fig2cap:"Fig 2 · The human translation / Transformer genealogy", fig3cap:"Fig 3 · The translation ladder & the semantic gap", fig4cap:"Fig 4 · Evidence and claims, rung by rung", fig5cap:"Fig 5 · Capability roadmap, 2002–2035", fig6cap:"Fig 6 · The developmental closed loop",
+    fig1cap:"Fig 1 · The corpus behind this survey", fig2cap:"Fig 2 · The human translation / Transformer genealogy", fig3cap:"Fig 3 · What the three fields contribute", fig4cap:"Fig 4 · The translation ladder & the semantic gap", fig5cap:"Fig 5 · Capability roadmap, 2002–2035", fig6cap:"Fig 6 · The developmental closed loop",
     fPaper:"Paper (PDF)", fRepo:"Repository", fSearch:"Search log", fCite:"Cite",
     fNote:"Read the dog, don't transcribe it. 🦴 · MIT / CC BY 4.0 · 2026"
   },
@@ -511,28 +562,40 @@ const I18N = {
     bm3big:"第 3 级 · 意图", bm3t:"用动物自己的误差信号", bm3p:"选项受物理约束的二选一，操作者盲态，并以序列置换基线计分。人离开房间后表现崩塌，就是 Clever Hans 效应。",
     bm4big:"第 4 级 · 指称", bm4t:"未见组合泛化", bm4p:"从封闭词表中留出未见组合，与共现分解模型对比。论文用这条判据复核了所有候选：长尾猴与草原犬鼠的警报、蜜蜂舞蹈、海豚签名哨、抹香鲸音段、山雀组合叫声、按钮犬序列——没有一项这样测过。山雀与按钮犬离结论只差一个实验。",
     bm5big:"第 5 级 · 对话", bm5t:"行为拒绝检验", bm5p:"目前没有独立记录可作为预期句子的真值，因此尚无认证该级的协议。行为等价实验可检验渲染句子是否提供了超出情绪线索的信息。",
-    bm6big:"0 / 10", bm6t:"清单已经用上了", bm6p:"按论文清单复核现有系统：消费级“翻译”应用 0/10，已发表的二阶情绪模型 1/10，按钮符号实验 6/7，开放生物声学基准 5/8。十项为：按犬划分数据、误差信号独立于标注者、唤醒基线、标注者盲法、操作者盲法、校准度、弃权率、阴性对照、预先声明类别体系、写明所处层级。",
+    bm6big:"0 / 10", bm6t:"清单已经用上了", bm6p:"按论文清单复核现有系统：消费级“翻译”应用 0/10，已发表的二阶情绪模型 1/10，按钮符号实验 6/7，开放生物声学基准 4/7。十项为：按犬划分数据、误差信号独立于标注者、唤醒基线、标注者盲法、操作者盲法、校准度、弃权率、阴性对照、预先声明类别体系、写明所处层级。",
     heroSub:"本综述以五级能力框架梳理犬类沟通解码：现有系统能推断什么、相关主张如何检验，以及证据目前止于何处。",
     readPaper:"📄 阅读论文", github:"⭐ GitHub",
     ladderTitle:"翻译阶梯",
-    ladderSub:"“翻译狗语”是五种难度递增的能力。今天我们站在第 2 层。",
-    r1t:"信号", r1s:"检测与切分", r1stat:"已解决",
-    r2t:"情绪", r2s:"情感 / 唤醒度分类", r2stat:"已上线", here:"我们在这 🐾",
-    r3t:"意图", r3s:"目标 + 情境推断", r3stat:"萌芽中",
-    r4t:"指称", r4s:"符号 → 对象", r4stat:"未证实",
-    r5t:"对话", r5s:"开放式交流", r5stat:"伪命题？",
-    gapTitle:"↑ 语义鸿沟 ↑", gapSub:"在这条线之上，狗的自然信号里没有可供翻译的生成语法",
+    ladderSub:"把每一级读成机器递给主人的那句话。阶梯的高度是这句话有多难挣到，不是谁已经走到了哪里。",
+    r1t:"信号", r1s:"检测与切分", r1said:"「是咱家狗，不是隔壁的」", r1stat:"研究成熟",
+    r2t:"情绪", r2s:"情感 / 唤醒度分类", r2said:"「它很激动」", r2stat:"现有重点", here:"YOU ARE HERE 🐾",
+    r3t:"意图", r3s:"目标 + 情境推断", r3said:"「它想出去」", exploring:"探索中",
+    r4t:"指称", r4s:"符号 → 对象", r4said:"「它要的是飞盘」", r4stat:"未证实",
+    r5t:"对话", r5s:"开放式交流", r5said:"「你问一句，它答一句」", r5stat:"没有标准答案",
+    gapTitle:"↑ 语义鸿沟 ↑", gapSub:"超过情绪分类后，自然信号与目标或词语之间的映射仍缺少验证",
     ansTitle:"那么……还有多远？",
+    answerSummary:"现有证据支持信号检测与部分情绪分类（第 1–2 级），按键研究正在探索意图。一句话：识别已经成熟，翻译尚未开始。差距不在模型大小，而在没有人握着标准答案。",
     c1big:"2–4 年", c1t:"情绪，经过验证", c1p:"经过校准的压力、疼痛或福利监测工具，有望为日常照护提供依据。",
-    c2big:"约 2030+", c2t:"意图，有接地", c2p:"说话按钮提供了立足点。自然信号的意图验证还需十年的数据与协议。",
-    c3big:"也许永远", c3t:"开放对话", c3p:"现有证据尚未证实犬类信号具备开放对话所需的组合结构。单纯扩大模型规模无法回答这一生物学问题。",
-    feasTitle:"炼金术、飞机，还是永动机？",
-    feasSub:"我们不预设终点存在。用三种历史模板裁决每一层。",
-    f1big:"第 1–4 层", f1t:"飞机——难但真实", f1p:"曾被宣判不可能，却有坚实物理。存在性证明已在手：vervet 猴警报、蜜蜂舞蹈、海豚签名哨、犬类词语理解。",
-    f2big:"第 5 层", f2t:"炼金术——范畴错误？", f2p:"把非语言信号翻译成开放句子。目标可能根本不存在；单靠努力与算力到不了。",
-    f3big:"皆非", f3t:"永动机——被证明不可能？", f3p:"没有任何守恒律禁止跨物种理解。这里没有被证明不可能的事。",
+    c2big:"研究进行中", c2t:"意图与情境", c2p:"按键研究检验受训符号下的选择行为；将自然信号映射到目标仍需独立行为指标，并在不同犬只与情境中验证。",
+    c3big:"尚无定论", c3t:"开放交流，待验证", c3p:"现有研究尚未建立开放交流所需的可复现组合结构；模型规模本身无法替代这类行为证据。",
+    feasTitle:"现有证据支持哪些结论？",
+    feasSub:"每项能力都需要可观察的任务、相关基线，以及跨犬只或情境的验证。",
+    f1big:"第 1–3 级", f1t:"输出可观察的任务", f1p:"信号与情绪分类使用可测量标签；按键研究在受控条件下检验犬只对受训符号的选择。",
+    f2big:"第 4–5 级", f2t:"证据仍不完整", f2p:"自发指称和开放交流的主张，需要独立真值与可复现的序列结构证据。",
+    f3big:"每一级", f3t:"说明评估条件", f3p:"报告任务目标、误差信号、基线、校准成本，以及跨犬只和情境的泛化结果。",
+    bciTitle:"脑机接口能不能给狗用？",
+    bciSub:"能，而且比这个词听起来更近——理由跟狗有多神秘无关。三层分开检查。",
+    bci1big:"硬件", bci1t:"已经成熟的老技术", bci1p:"清醒、不束缚的犬类 fMRI 是训练有素的常规流程；患癫痫的家犬带着颅内电极在家连续记录过一整年。但没有公开研究用它问过狗想说的是什么。",
+    bci2big:"范式", bci2t:"可以迁移，但还没测过", bci2p:"能迁移的是要求最少的那几类：P300 拼写器只需要注意，稳态视觉接口只需要注视，而这两样狗天生就多得用不完。运动想象需要听懂并服从口头指令，所以迁移不过来。还没有实验室让狗走过一次拼写器。",
+    bci3big:"真值", bci3t:"成立——而且比人占便宜", bci3p:"人脑解码的认证方式，是问受试者这个词是不是他想说的。狗答不了这个问题，但它接下来做了什么——走向哪扇门、哪个碗、有没有回头看人——是同一性质的独立记录，而且是免费产生的。",
+    bciBlocker:"需要开颅的那一部分在狗身上并不存在：言语解码读的是皮层言语运动计划，而狗没有一份可读的「吠叫计划」",
+    bciYes:"十年内可能", bciNo:"做不到",
+    bciY1:"通过接口回答一个问题的狗——一个选择、一个是或否、两个物体里挑一个。",
+    bciY2:"按钮垫其实就是这套接口：152 只狗、194,901 次按键，非植入、无线、主人自己装。只是从来没人叫它这个名字。",
+    bciN1:"把狗的意思转写出来的系统。缺的结构在设备上游，所以电极再好也补不上。",
+    bciN2:"没有反应不等于没有内容——在行为上看似无意识的患者里，约四分之一能在指令下产生随意的脑活动。",
     stackTitle:"人类翻译的工具箱，迁移审计",
-    stackSub:"十年 Transformer 系机器翻译提供方法；我们逐层审计哪些能跳到非人类信号（论文 §2–5，图 1）。",
+    stackSub:"规则演示（1954）→ ALPAC 评估（1966）→ 平行语料（1990）→ 注意力（2014）→ Transformer（2017）。任务、数据、架构与评估是一起往前挪的，一起挪才拓宽了任务。我们逐层审计这套工具箱里哪些能跳到非人类信号（论文 §2，图 2）。",
     geneAria:"人类翻译谱系",
     g1n:"seq2seq + 注意力", g2n:"Transformer", g3n:"BERT / GPT 预训练 → LLM", g4n:"NLLB 多语", g5n:"Whisper / Seamless", g6n:"音频 codec + audio-LLM",
     transferBand:"迁移动物解码：AVES · NatureLM-audio · Perch · BEANS · CETI / DolphinGemma",
@@ -547,9 +610,9 @@ const I18N = {
     labSub:"选一种叫声，看“翻译器”真正在做什么：先分类情绪，再补一个故事。",
     bPlay:"玩耍", bAlert:"警觉", bDistress:"不安", bRelax:"放松",
     quoteInit:"“……”",
-    disclaimer:"仪表是（真实的）第 2 层情绪估计；句子是事后补上的故事——从未对照狗本身验证。这道鸿沟正是整篇论文的主题。",
+    disclaimer:"仪表是（真实的）第 2 级情绪估计；句子是事后补上的故事——从未对照狗本身验证。这道鸿沟正是整篇论文的主题。",
     figTitle:"论文六图",
-    fig1cap:"图 1 · 本综述的文献底盘", fig2cap:"图 2 · 人类机器翻译 / Transformer 的家谱", fig3cap:"图 3 · 翻译阶梯与语义鸿沟", fig4cap:"图 4 · 逐级的证据与宣称", fig5cap:"图 5 · 能力路线图，2002–2035", fig6cap:"图 6 · 发育性闭环",
+    fig1cap:"图 1 · 本综述的文献底盘", fig2cap:"图 2 · 人类机器翻译 / Transformer 的家谱", fig3cap:"图 3 · 三个领域各自贡献了什么", fig4cap:"图 4 · 翻译阶梯与语义鸿沟", fig5cap:"图 5 · 能力路线图，2002–2035", fig6cap:"图 6 · 发育性闭环",
     fPaper:"论文 (PDF)", fRepo:"仓库", fSearch:"检索记录", fCite:"引用",
     fNote:"读懂狗，而非转写它。 🦴 · MIT / CC BY 4.0 · 2026"
   }

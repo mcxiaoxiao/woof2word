@@ -23,7 +23,7 @@ google2025dolphingemma,2025,FRONT,Cross-species decoding & bioacoustics
 wham2025,2025,FRONT,Cross-species decoding & bioacoustics
 arxiv2025whaletrans,2025,FRONT,Cross-species decoding & bioacoustics
 hagiwara2023aves,2023,FRONT,Cross-species decoding & bioacoustics
-robinson2024naturelm,2024,FRONT,Cross-species decoding & bioacoustics
+robinson2024naturelm,2025,FRONT,Cross-species decoding & bioacoustics
 ghani2023perch,2023,FRONT,Cross-species decoding & bioacoustics
 hagiwara2023beans,2023,FRONT,Cross-species decoding & bioacoustics
 openbeats2025,2025,FRONT,Cross-species decoding & bioacoustics
@@ -37,6 +37,9 @@ petpuls2021,2021,FRONT,"Canine communication, cognition & products"
 quaranta2007tail,2007,FRONT,"Canine communication, cognition & products"
 andics2014voice,2014,FRONT,"Canine communication, cognition & products"
 kassis2026skills,2026,FRONT,"Canine communication, cognition & products"
+hutchins2004georgetown,2004,Human MT & the Transformer genealogy,Machine translation & the Transformer
+brown1990statmt,1990,Human MT & the Transformer genealogy,Machine translation & the Transformer
+alpac1966,1966,Human MT & the Transformer genealogy,Machine translation & the Transformer
 sutskever2014seq2seq,2014,Human MT & the Transformer genealogy,Machine translation & the Transformer
 cho2014rnn,2014,Human MT & the Transformer genealogy,Machine translation & the Transformer
 bahdanau2015attention,2015,Human MT & the Transformer genealogy,Machine translation & the Transformer
@@ -73,6 +76,19 @@ jia2019direct,2019,Human MT & the Transformer genealogy,Machine translation & th
 seamless2023m4t,2023,Human MT & the Transformer genealogy,Machine translation & the Transformer
 seamless2024streaming,2023,Human MT & the Transformer genealogy,Machine translation & the Transformer
 liu2020mbart,2020,Human MT & the Transformer genealogy,Machine translation & the Transformer
+vidal1973bci,1973,Brain-computer interfaces & neural communication,"Transfer, evaluation & ML methods"
+farwell1988p300,1988,Brain-computer interfaces & neural communication,"Transfer, evaluation & ML methods"
+willett2023speech,2023,Brain-computer interfaces & neural communication,"Transfer, evaluation & ML methods"
+card2024nejm,2024,Brain-computer interfaces & neural communication,"Transfer, evaluation & ML methods"
+bodoien2024cmd,2024,Brain-computer interfaces & neural communication,"Transfer, evaluation & ML methods"
+keutayeva2024mi,2024,Brain-computer interfaces & neural communication,"Transfer, evaluation & ML methods"
+juergens2002vocal,2002,Brain-computer interfaces & neural communication,"Transfer, evaluation & ML methods"
+singh2025transfer,2025,Brain-computer interfaces & neural communication,"Transfer, evaluation & ML methods"
+card2026longterm,2026,Brain-computer interfaces & neural communication,"Transfer, evaluation & ML methods"
+luo2026selfpacedbci,2026,Brain-computer interfaces & neural communication,"Transfer, evaluation & ML methods"
+ung2016canine,2016,Brain-computer interfaces & neural communication,"Transfer, evaluation & ML methods"
+baldassano2016closedloop,2016,Brain-computer interfaces & neural communication,"Transfer, evaluation & ML methods"
+nakanishi2014ssvep,2014,Brain-computer interfaces & neural communication,"Transfer, evaluation & ML methods"
 mikolov2013word2vec,2013,"Pretraining, LLMs, multimodality",Large language models & multimodality
 pennington2014glove,2014,"Pretraining, LLMs, multimodality",Large language models & multimodality
 peters2018elmo,2018,"Pretraining, LLMs, multimodality",Large language models & multimodality
@@ -97,6 +113,10 @@ gemini2024,2024,"Pretraining, LLMs, multimodality",Large language models & multi
 anthropic2024claude,2024,"Pretraining, LLMs, multimodality",Large language models & multimodality
 gemma2024,2024,"Pretraining, LLMs, multimodality",Large language models & multimodality
 ouyang2022instruct,2022,"Pretraining, LLMs, multimodality",Large language models & multimodality
+rafailov2023dpo,2023,"Pretraining, LLMs, multimodality",Large language models & multimodality
+shao2024grpo,2024,"Pretraining, LLMs, multimodality",Large language models & multimodality
+zheng2023judge,2023,"Pretraining, LLMs, multimodality",Large language models & multimodality
+sharma2023sycophancy,2024,"Pretraining, LLMs, multimodality",Large language models & multimodality
 wei2022chain,2022,"Pretraining, LLMs, multimodality",Large language models & multimodality
 bommasani2021foundation,2021,"Pretraining, LLMs, multimodality",Large language models & multimodality
 kaplan2020scaling,2020,"Pretraining, LLMs, multimodality",Large language models & multimodality
@@ -147,6 +167,7 @@ chu2024qwenaudio,2023,Neural audio codecs & generative audio,"Speech, audio self
 pan2010transfer,2010,"Transfer, evaluation, grounding","Transfer, evaluation & ML methods"
 zhuang2021transfer,2021,"Transfer, evaluation, grounding","Transfer, evaluation & ML methods"
 yosinski2014transferable,2014,"Transfer, evaluation, grounding","Transfer, evaluation & ML methods"
+pfungst1911,1911,"Transfer, evaluation, grounding","Transfer, evaluation & ML methods"
 wu2022bci,2022,"Transfer, evaluation, grounding","Transfer, evaluation & ML methods"
 apicella2024eegemotion,2024,"Transfer, evaluation, grounding","Transfer, evaluation & ML methods"
 nagarajan2024stroke,2024,"Transfer, evaluation, grounding","Transfer, evaluation & ML methods"
@@ -169,6 +190,8 @@ conneau2018cram,2018,"Transfer, evaluation, grounding","Transfer, evaluation & M
 rogers2020bertology,2020,"Transfer, evaluation, grounding","Transfer, evaluation & ML methods"
 guo2017calibration,2017,"Transfer, evaluation, grounding","Transfer, evaluation & ML methods"
 snyder2018xvector,2018,"Transfer, evaluation, grounding","Transfer, evaluation & ML methods"
+abzaliev2024bark,2024,Bioacoustics & animal communication,Cross-species decoding & bioacoustics
+dog2vec2025,2025,Bioacoustics & animal communication,Cross-species decoding & bioacoustics
 proops2009horses,2009,Bioacoustics & animal communication,Cross-species decoding & bioacoustics
 proops2012familiar,2012,Bioacoustics & animal communication,Cross-species decoding & bioacoustics
 kahl2021birdnet,2021,Bioacoustics & animal communication,Cross-species decoding & bioacoustics
@@ -197,6 +220,8 @@ miklosi2003lookback,2003,Canine cognition (additional),"Canine communication, co
 soproni2001comprehension,2001,Canine cognition (additional),"Canine communication, cognition & products"
 berns2012fmri,2012,Canine cognition (additional),"Canine communication, cognition & products"
 frantz2016genomic,2016,Canine cognition (additional),"Canine communication, cognition & products"
+janssens2018oberkassel,2018,Canine cognition (additional),"Canine communication, cognition & products"
+barkopedia2025,2025,Canine cognition (additional),"Canine communication, cognition & products"
 jobin2019global,2019,Ethics & governance,"Enrichment, ethics & population statistics"
 mittelstadt2019principles,2019,Ethics & governance,"Enrichment, ethics & population statistics"
 floridi2018ai4people,2018,Ethics & governance,"Enrichment, ethics & population statistics"

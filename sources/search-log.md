@@ -1,8 +1,8 @@
 # Search log · 检索记录
 
 Survey: *The Canine Rosetta Stone: How Far Are We from Translating What Dogs Say?*
-Method: narrative, evidence-bounded review (not PRISMA). Search window: **2026-11-09 → 2026-11-12**.
-Tooling: structured web search + secondary-index citation verification.
+Method: narrative, evidence-bounded review. Search window: **2026-11-09 → 2026-11-13**.
+Tooling: structured search, primary-venue/publisher records, and secondary-index citation checks.
 Commercial accuracies are logged **as vendor claims**, not verified results.
 
 ## Queries executed (date · query · purpose)
@@ -20,6 +20,13 @@ Commercial accuracies are logged **as vendor claims**, not verified results.
 | 2026-11-09 | Earth Species Project AVES NatureLM-audio BEANS benchmark | bioacoustic foundation models |
 | 2026-11-10 | Bastos Rossano 2024 soundboard dogs PLoS ONE / Sci Rep title | verify button-study DOIs |
 | 2026-11-10 | Sharma 2024 contextual combinatorial sperm whale Nat Commun | verify CETI DOI |
+| 2026-11-12 | 1954 Georgetown IBM demo; ALPAC 1966 report; Brown 1990 statistical MT | trace how evaluation and data changed the MT research program |
+| 2026-11-12 | Abzaliev 2024 dog bark human-speech SSL transfer | identify canine tasks supported by human speech representations |
+| 2026-11-12 | Dog2vec Interspeech 2025 canine bark self-supervised pretraining | verify dog-specific audio representation and reported task gains |
+| 2026-11-12 | NatureLM-audio ICLR 2025 bioacoustics foundation model | verify venue and cross-taxa evaluation scope |
+| 2026-11-12 | speech BCI cross-participant decoder 25 patients Nature Communications 2025 | examine individual transfer and calibration design |
+| 2026-11-12 | long-term home speech BCI Nature Medicine 2026 | examine repeated-use and longitudinal evaluation |
+| 2026-11-13 | self-paced silent speech BCI device control 18 sessions Nature 2026 | verify newest human BCI task, participant count, and reported metrics |
 
 
 ## Corpus accounting (reproducible)
@@ -29,16 +36,16 @@ every corpus number printed in the paper. Run:
 
     python3 sources/corpus_stats.py --csv sources/corpus_stats.csv
 
-Current output (2026-11-12):
+Current output (2026-11-15):
 
-- **260** `\bibitem` entries, all cited, zero orphans, zero dangling keys.
-- Year of an entry = the latest four-digit year stated in it; **23** entries
-  predate 2001, **182** (70%) fall in 2016 onward, **90** in 2020–2023.
+- **285** `\bibitem` entries, all cited, zero orphans, zero dangling keys.
+- Year of an entry = the latest four-digit year stated in it; **28** entries
+  predate 2001, **199** (70%) fall in 2016 onward, **93** in 2020–2023.
 - Thematic groups, assigned by bibliography block (the unlabelled front block
   is assigned entry by entry in `KEY_GROUP`): canine communication, cognition
-  & products **48**; speech/audio/codecs **39**; transfer, evaluation & ML
-  methods **43**; machine translation & the Transformer **36**; cross-species
-  decoding & bioacoustics **35**; LLMs & multimodality **32**; enrichment,
+  & products **50**; speech/audio/codecs **39**; transfer, evaluation & ML
+  methods **57**; machine translation & the Transformer **39**; cross-species
+  decoding & bioacoustics **37**; LLMs & multimodality **36**; enrichment,
   ethics & population statistics **27**.
 - The script asserts that the group totals sum to the entry count, so a new
   bibliography block without a mapping fails loudly instead of silently.
@@ -102,6 +109,27 @@ No new product or vendor claims entered the paper in this revision.
   a production version should verify each against the primary record.
 - Single-reviewer screening; no independent second eligibility decision.
 
+## Cross-field timeline and recent transfer work added 2026-11-13
+
+The human machine-translation arc now records the 1954 Georgetown--IBM
+demonstration, the 1966 ALPAC report, the 1990 statistical-MT paper, attention,
+and the Transformer. The ALPAC entry was checked against the National
+Academies publication record (DOI 10.17226/20813); the 1954, 1990, and
+dog-bark classification records were checked against ACL/AMTA primary records.
+Dog2vec's Interspeech 2025 proceedings page and PDF report more than 6,000
+hours of collected barking video, about 150 hours of cleaned training audio,
+and a relative 8.2% performance increase on selected dog-related tasks versus
+species-independent pretrained models. These are classification and detection
+results, not sentence translation.
+
+Luo et al.'s Communications Biology paper was published 2026-11-11. It reports
+one participant, 18 experimental sessions, 97.1% median command-detection
+accuracy, and 11.86 correct decodes per minute for a self-paced silent-speech
+device-control task. These task-specific results illustrate repeated-session
+BCI evaluation; they are not directly comparable to canine communication
+tasks. Primary records: https://www.nature.com/articles/s42003-026-10477-5
+and https://www.isca-archive.org/interspeech_2025/li25o_interspeech.html.
+
 ## BCI transfer literature added 2026-11-12
 
 Three sources extend the transfer audit to EEG-based brain-computer interfaces:
@@ -111,3 +139,59 @@ and Nagarajan et al. report a clinical motor-imagery transfer study across 71
 stroke patients. Bibliographic details were checked against publisher or
 primary article records. The reported accuracy is treated as task-specific and
 is not compared with canine inference.
+
+## Sources added for the talk-logic revision (2026-11-15)
+
+Twelve entries were added so that every claim the talk makes has a primary
+record behind it. Each was checked against PubMed, Crossref, the publisher
+record, or the Hugging Face dataset card; the reported numbers are the ones in
+the source, not a paraphrase.
+
+- **Janssens et al. 2018**, *J. Archaeol. Sci.* 92:126–138, DOI
+  10.1016/j.jas.2018.01.004 — the Bonn-Oberkassel puppy, ~14,000 years old,
+  survived juvenile distemper only because someone fed and warmed it. Opens
+  Section 1.
+- **Ung et al. 2016**, *Epilepsia* 57(12):1949–1957, DOI 10.1111/epi.13591
+  (PMID 27807850) — continuous, year-long intracranial recordings from four
+  pet dogs with naturally occurring epilepsy. Backs the "hardware is solved"
+  layer of the BCI verdict.
+- **Baldassano et al. 2016**, *J. Neural Eng.* 13(3):036011, DOI
+  10.1088/1741-2560/13/3/036011 (PMID 27098152) — a real-time detection
+  algorithm validated over 391 days of intracranial recording from two dogs.
+  A closed-loop canine implant, described as such, used to treat seizures and
+  never to ask the dog anything.
+- **Nakanishi et al. 2014**, *Int. J. Neural Syst.* 24(6):1450019, DOI
+  10.1142/S0129065714500191 (PMID 25081427) — 32-flicker SSVEP speller,
+  simulated-online average 166.91 bits/min over 13 participants (maximum
+  individual 192.26). Cited as the non-invasive speed record; the simulated
+  qualifier is kept in the sentence because the result is not an online one.
+- **Willett et al. 2023**, *Nature* 620(7976):1031–1036, DOI
+  10.1038/s41586-023-06377-x — 62 words/min, 9.1% word error rate over a
+  50-word vocabulary, 23.8% over 125,000 words.
+- **Card et al. 2024**, *NEJM* 391(7):609–618, DOI 10.1056/NEJMoa2314132 —
+  99.6% at 50 words after 30 minutes of calibration, 90.2% at 125,000 words,
+  97.5% beyond eight months, 32 words/min over 248+ hours at home.
+- **Bodien et al. 2024**, *NEJM* 391(7):598–608, DOI 10.1056/NEJMoa2400645 —
+  60 of 241 assessed patients (one in four) produced volitional brain activity
+  while behaving as though unaware. The clinical form of "no response is not
+  evidence of no content".
+- **Keutayeva et al. 2024**, *Sci. Rep.* 14:25775, DOI
+  10.1038/s41598-024-73755-4 — 70.1% subject-independent four-class motor
+  imagery, used instead of any unverified non-invasive accuracy claim.
+- **Jürgens 2002**, *Neurosci. Biobehav. Rev.* 26(2):235–258, DOI
+  10.1016/S0149-7634(01)00068-9 — direct cortical projections onto speech
+  motoneurons in humans versus largely subcortical vocalisation in other
+  mammals. This is the reason the speech-motor-plan stack does not transfer.
+- **Pfungst 1911**, *Clever Hans* (Henry Holt, New York) — the controlled
+  replication that moved the cue off the questioner's face.
+- **Ouyang 2022 / Sharma 2023 / Zheng 2023 / Rafailov 2023 / Shao 2024** —
+  RLHF, sycophancy, LLM-as-a-judge, DPO, GRPO arXiv records, cited for the
+  generalised Clever-Hans argument, not for any canine result.
+- **Barkopedia Dog Act & Environment challenge dataset** (ArlingtonCL2,
+  Hugging Face, MIT licence, 2025) — 12,480 labelled training clips whose
+  labels are the dog's activity and the surrounding environment. Cited as the
+  honest ceiling of what a bark currently buys: an action class and a room.
+
+Two figures were rasterised again after these edits: Figure 1 now reads
+"14,000 years of cohabitation", matching the opening, and Figure 5 carries the
+285-entry counts regenerated by `corpus_stats.py`.

@@ -9,53 +9,178 @@ domain~\cite{pan2010transfer,zhuang2021transfer}, and deep features are
 often transferable, with generality decreasing from early to late
 layers~\cite{yosinski2014transferable}. This is the optimistic half: an
 encoder pretrained on human speech or general audio can be fine-tuned on
-barks, and cross-species models already demonstrate the
-gain~\cite{hagiwara2023aves,ghani2023perch}. The machinery underneath is
+barks, and cross-species encoders show the same effect on bioacoustic
+benchmarks~\cite{hagiwara2023aves,ghani2023perch}. The machinery underneath is
 modality-agnostic: backpropagation~\cite{rumelhart1986backprop},
 LSTM~\cite{hochreiter1997lstm}, the deep-learning
 synthesis~\cite{lecun2015deep,bengio2013representation,goodfellow2016deep},
 and the optimization and regularization practices that make large models
 trainable (Adam, dropout)~\cite{kingma2015adam,srivastava2014dropout}.
-Nothing in these assumes human language, so a bark encoder built from them
-is engineerable. But transfer of features is not transfer of semantics: the
-source domain of human MT carries a target language with shared reference;
-the animal target domain carries no such thing. Feature transfer succeeds
-precisely where the task is classification; it cannot manufacture a
-reference translation the source never had.
+Nothing in these methods requires human-language inputs, so they can support
+canine audio encoders. What transfers is the encoder, not the reference: human
+MT is trained and scored against target-language text, and canine work has
+nothing equivalent, so the measured gains stop at classification.
 
-EEG-based brain--computer interfaces offer a useful comparator because their
-transfer literature names the shift being tested: a new participant, session,
-device, or task. Reviews of EEG-BCI transfer and cross-subject EEG emotion
+Figure~\ref{fig:crossfield} brings the transfer opportunities together.
+Machine translation contributes the history of redefining the task and its
+evaluation; brain--computer interfaces make individual calibration and
+cross-session stability explicit; bioacoustics contributes shared and
+species-aware audio representations. For canine research, these strands meet
+in a design that records sound, context, individual identity, and a
+behavioral outcome in the same observation.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig7_crossfield}
+\caption{Complementary methods from machine translation, brain--computer
+interfaces, and bioacoustics converge on behavior-grounded, cross-individual
+evaluation for canine communication research.}
+\label{fig:crossfield}
+\end{figure}
+
+Brain--computer interfaces offer a useful comparator because their history
+also shows a research program growing through increasingly practical tests:
+Vidal framed direct brain--computer communication in 1973, and Farwell and
+Donchin demonstrated a P300-based text interface in 1988~\cite{vidal1973bci,farwell1988p300}. Modern transfer studies name the shift
+being tested: a new participant, session, device, or task. Reviews of EEG-BCI
+transfer and cross-subject EEG emotion
 recognition treat these as separate evaluation settings and describe the
 calibration assumptions each one makes~\cite{wu2022bci,apicella2024eegemotion}.
+A 2025 study used recordings from 25 patients to learn shared neural
+representations for speech decoding and initialize participant-specific
+models~\cite{singh2025transfer}. Separate 2026 studies report independent
+at-home use of a speech-and-cursor BCI by one participant over nearly two
+years~\cite{card2026longterm}, and self-paced silent-speech device control in
+one participant across 18 sessions~\cite{luo2026selfpacedbci}. These results
+show how assistive communication research can measure transfer, calibration,
+and repeated use over time. In the self-paced study, command detection reached
+97.1\% median accuracy at 11.86 correct decodes per
+minute~\cite{luo2026selfpacedbci}.
+For canine studies the corresponding questions are how a model adapts to a new
+dog, how much of one dog's data it needs, and whether performance holds across
+sessions and contexts.
 A clinical motor-imagery study pretrained on healthy participants and adapted
 to stroke patients reported mean detection accuracy of 71.15\% ($\pm12.46\%$)
-across
-71 patients~\cite{nagarajan2024stroke}. That figure belongs to its task,
-population, and adaptation protocol; canine semantic inference has different
-labels and error signals, so the values cannot be compared. The transferable
-lesson is how to report the evaluation: name the source and target populations,
-state whether target data and labels are available, give the calibration
-budget, and report performance separately for unseen animals and later
-sessions from known animals.
+across 71 patients~\cite{nagarajan2024stroke}. Different labels and different
+error signals make that figure and a canine accuracy figure incomparable; what
+is portable is the reporting practice --- name the source and target
+populations, state whether target data and labels are available, give the
+calibration budget, and report unseen animals and later sessions from known
+animals separately.
+
+\subsection{Can a brain--computer interface work on a dog?}
+
+The brain--computer interface is the transfer question the ladder makes
+answerable rather than rhetorical: an interface for a dog would have to deliver
+one of the five sentences, so the question is which sentence it could deliver.
+
+\textbf{What the human technology has reached.} Invasive decoding of a speech
+motor plan now returns content, not categories. One participant with
+amyotrophic lateral sclerosis produced attempted words at 62 words per minute
+with a 9.1\% word error rate over a 50-word vocabulary, and a 23.8\% error
+rate once the vocabulary was opened to 125{,}000 words~\cite{willett2023speech}.
+A second system reached 99.6\% accuracy on a 50-word vocabulary after 30
+minutes of calibration, 90.2\% on the 125{,}000-word vocabulary after 1.4
+further hours, held 97.5\% beyond eight months, and produced 32 words per
+minute across more than 248 cumulative hours used at home without a technician
+present~\cite{card2024nejm}; the follow-up reports more than 3{,}800 hours of
+independent home use at 56 words per minute~\cite{card2026longterm}. The
+calibration budget, not the model, is the interesting number: a half hour of
+data is enough, which means what moves to a new brain is a procedure, not a
+set of pretrained weights. Non-invasive recording is far behind on
+content --- subject-independent four-class motor imagery on a public benchmark
+reaches 70.1\%~\cite{keutayeva2024mi} --- and its accuracy is not the part that
+matters for a dog.
+
+\textbf{The result that changes how the question is asked.} In a cohort of 241
+patients assessed for consciousness, 60 --- one in four --- produced volitional
+brain activity on instruction while their behavioral examination showed no sign
+of awareness; the clinical motor examination was the thing that was
+wrong, not the capacity~\cite{bodoien2024cmd}. Absence of response is not
+evidence of absence of content. Canine studies run the same inference and
+settle it by assumption: a dog that responds to nothing is scored as having
+nothing to say.
+
+\textbf{Which paradigm could move, and why.} The paradigms differ not in
+signal quality but in what they demand of the subject, and that demand is the
+transferable quantity. Motor imagery BCIs require the participant to hear,
+understand and obey an instruction --- \emph{imagine playing tennis} --- which
+is a language ability a dog does not have, so the paradigm does not
+transfer~\cite{nagarajan2024stroke}. The P300 speller requires only that
+attention be caught by a rare and meaningful target: a $6\times6$ grid flashes
+its rows and columns, the user silently counts the flashes of the wanted
+letter, and the electrode answers which flash produced the oddball
+response~\cite{farwell1988p300}. Attention in that sense is what dogs already
+give people unprompted: they follow a point and a gaze, and they turn back to a
+human when a task stops working~\cite{soproni2001comprehension,miklosi2003lookback}.
+Steady-state visual evoked potentials demand even less --- gaze at a flashing
+marker --- and they hold the speed record: a simulated-online 32-target speller
+averaged 166.91 bits per minute over 13 subjects, which the authors report as
+the highest rate ever measured with an EEG interface~\cite{nakanishi2014ssvep}.
+Transferability to a dog therefore runs in the opposite direction to human
+accuracy, which is why the clinical record is the wrong place to look for the
+canine design.
+
+\textbf{The blocker, stated plainly.} The invasive stack works because it
+reads a motor plan for speech. Humans have direct cortical projections onto
+the motoneurons driving larynx, tongue and lips; in other mammals vocalisation
+is largely subcortical and limbic, released by arousal rather than assembled
+and then emitted~\cite{juergens2002vocal}. There is, consequently, no cortical
+\emph{bark plan} for an electrode to read. This cuts in the dog's favour. The
+part that would require opening a skull does not exist in the animal, and the
+part that does exist --- whether, which of two, stop --- is already visible
+without surgery. An implanted array in a dog would be a costlier, riskier,
+less validated version of the button mat.
+
+\textbf{Verdict, in three layers.} \emph{Hardware}: green. Awake, unrestrained
+functional MRI in pet dogs is a trained routine~\cite{berns2012fmri}, canine
+voice-sensitive cortex has been mapped comparatively~\cite{andics2014voice},
+and epileptic pet dogs have carried intracranial electrodes as a matter of
+clinical course: year-long continuous
+intracranial recordings from four pet dogs, and a real-time detector validated
+over 391 days of recording from two
+more~\cite{ung2016canine,baldassano2016closedloop}. No published program has
+used one to ask what the dog wanted to say. So a canine
+brain--computer interface is not a new technology; it is an old technology
+with a new purpose. \emph{Paradigm}: green but unmeasured --- attention and
+gaze are available in surplus, and no study has run a dog through a speller.
+\emph{Ground truth}: green, and here the dog is better placed than the human
+patient. Human decoding is certified by asking the participant whether the
+rendered word was the intended one; a dog cannot answer that, but its next
+action --- which door, which bowl, whether it looks back --- is an independent
+record of the same kind, produced for free. A behavioural readout has to be
+engineered into a clinical BCI; in a dog it is already lying on the floor.
+\emph{Content}: not green. Reading a sentence requires a sentence-shaped
+object, and neither the behavioural nor the neural record supplies one
+(Sections~\ref{sec:biology} and~\ref{sec:protocol}).
+
+The promise, stated exactly: a dog answering a question through an interface is
+plausible this decade; a dog whose meanings are read out is not, and no
+improvement in electrodes changes that, because the missing thing is upstream
+of the device. That is Rung~3 with a new input channel, not Rung~5 with a new
+label. The button mat --- 152 dogs, 194{,}901 presses, scored against
+accidental, random and imitative accounts~\cite{bastos2024scirep} --- is
+already a non-invasive, wireless, owner-installed brain--computer interface for
+choice. It was simply never called that.
 
 The break is sharpest at grounding. Human translation is grounded because
 source and target symbols refer to a shared world of objects, actions, and
 states~\cite{harnad1990grounding}; even text-only models inherit this
-indirectly through human usage, and the limits of that inheritance are well
-documented~\cite{bisk2020experience}. A dog's signal is grounded in
-\emph{its} affective and motivational states, not in a public lexicon, so
-mapping it to an English sentence is interpretation across a referential
-gap, not translation between two grounded languages. Compositionality
-raises a second wall: whether neural models learn it is
+indirectly through human usage, and the cost of that inheritance is
+measured~\cite{bisk2020experience}. A dog's signal is interpreted through
+its affective state, immediate context, and interaction history. No shared
+dog--human lexicon or reference-sentence corpus has been established, so
+mapping a bark to an English sentence remains an interpretation whose
+evidence must be tested against observable behavior. Compositionality raises
+a second question: whether neural models learn it is
 contested~\cite{hupkes2020compositionality}, diagnostic benchmarks show
 standard architectures often fail to generalize
 compositionally~\cite{lake2018scan,lake2023systematic}, and probing reveals
 that BERT-style representations encode syntax without necessarily encoding
-meaning~\cite{conneau2018cram,rogers2020bertology}. Even if a bark sequence
-had compositional structure, our models might not recover it; and the
-likely absence of compositionality in the signal means the very property
-that makes human MT work is missing at the source.
+meaning~\cite{conneau2018cram,rogers2020bertology}. Whether bark sequences
+carry compositional structure, and at what level, is an open empirical
+question: human MT methods can supply the representations and the tests, and
+the evidence has to come from the dog.
 
 Two further lineages matter for validation rather than decoding.
 Generative models (GANs, diffusion, latent
@@ -63,13 +188,12 @@ diffusion)~\cite{goodfellow2014gan,ho2020ddpm,rombach2022ldm} could
 synthesize candidate vocalizations for playback, and reinforcement learning
 (DQN, PPO, self-play)~\cite{mnih2015dqn,schulman2017ppo,silver2016alphago}
 supplies the framework for an interactive agent that learns which inferred
-intents predict the dog's behavior. These transfer well; what they require
-is an error signal, which the field currently lacks.
-Table~\ref{tab:transfer} summarizes the audit: the acoustic and
-representational layers transfer almost intact, the semantic and evaluative
-layers do not transfer at all. Where a row says ``transfers,'' the claim is
-backed by measured cross-species fine-tuning gains; where it says ``fails,''
-it rests on the absence of any reference corpus or shared lexicon.
+intents predict the dog's behavior. Both enter the design only where the
+feedback can be collected repeatedly and without taxing the animal
+(Section~\ref{sec:ethics}).
+Table~\ref{tab:transfer} gives the audit by component: the acoustic and
+representational layers carry measured task-specific transfer, the grounding
+and evaluation layers do not.
 
 \begin{table}[htbp]
 \centering
@@ -84,38 +208,28 @@ presupposes, and whether that presupposition holds for animal signals.}
 \midrule
 Acoustic encoder & raw waveform, any language & raw waveform, any species & transfers \\
 Self-supervision & large unlabeled corpus & large unlabeled barks exist & transfers \\
-Subword / codec units & discrete reusable units & units discoverable (cf.\ CETI) & partial \\
-Sequence model & recursive, compositional source & likely non-compositional signal & limited \\
-Parallel corpus & bilingual reference text & no reference exists & fails \\
-Grounding & shared public lexicon & private affective states & fails \\
-Evaluation metric & ground-truth target sentence & no intended message to score & fails \\
+Subword / codec units & discrete reusable units & units discoverable, whale coda alphabet~\cite{sharma2024whale} & partial \\
+Sequence model & recursive, compositional source & canine sequence structure not established & open question \\
+Parallel corpus & bilingual reference text & no established paired canine corpus & open problem \\
+Grounding & shared public lexicon & scene, state, and interaction evidence & open problem \\
+Evaluation metric & ground-truth target sentence & no agreed semantic reference & open problem \\
 Closed-loop validation & observable error signal & buildable via playback / RL & buildable \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Read as a computer-science narrative, this history distills into seven
-lessons for anyone attempting to decode an animal
-(Table~\ref{tab:lessons}). The most robust finding of the last decade is
-that a large unlabeled corpus pretrained with a masked or contrastive
-objective beats a clever architecture trained from
-scratch~\cite{devlin2019bert,baevski2020wav2vec2,liu2019roberta}, so the
-first investment is a public bark corpus and a self-supervised encoder, not
-a new model. Because animals have no parallel corpus and never will, the
-supervision must be bootstrapped the way human MT learned to manufacture
-its own~\cite{sennrich2016improving,edunov2018backtrans,artetxe2018unsupervised,lample2018unsupervised}:
-generate candidate vocalizations, play them back, and let the animal's
-response supply the error signal. And because scaling laws make returns
-predictable~\cite{kaplan2020scaling,hoffmann2022chinchilla}, they tempt the
-inference that a big enough model will eventually translate a bark; the
-grounding problem is a referential mismatch, not a data deficit, so scale
-helps Rungs~1--3 and cannot fix a category error at Rung~5. Finally, modern
-systems render fluent sentences with a language
-model~\cite{brown2020gpt3,ouyang2022instruct}, and fluency is easily mistaken
-for fidelity, exactly the failure the hallucination and faithfulness
-literature documents~\cite{ji2023hallucination,maynez2020faithfulness}. The
-rendered sentence is a user-interface layer; the honest number lives
-upstream, at the classifier.
+Table~\ref{tab:lessons} turns those histories into seven prescriptions. Self-supervised learning
+can make use of large unlabeled sound collections, while contextual labels,
+repeated observation, and carefully designed interaction protocols connect
+representations to outcomes~\cite{devlin2019bert,baevski2020wav2vec2,liu2019roberta,sennrich2016improving,edunov2018backtrans,artetxe2018unsupervised,lample2018unsupervised}.
+Scaling can improve acoustic representations and task performance in settings
+where returns are measurable~\cite{kaplan2020scaling,hoffmann2022chinchilla}.
+For communication research, a model's interpretation becomes more useful as
+it predicts a recorded context or a dog's subsequent behavior. The
+infrastructure those prescriptions imply is a single record with four parts: a
+public bark corpus, task labels, individual and session metadata, and the
+behavioral outcome. Language models then supply the hypothesis, and the
+evaluation decides whether it predicted what happened.
 
 \begin{table}[htbp]
 \centering
@@ -128,13 +242,13 @@ prescription for animal decoding.}
 \toprule
 \textbf{\#} & \textbf{Human-MT finding} & \textbf{Prescription for animals} \\
 \midrule
-1 & pretraining beats architecture~\cite{devlin2019bert,baevski2020wav2vec2} & build a large unlabeled bark corpus + SSL encoder first \\
+1 & pretraining helps representation learning~\cite{devlin2019bert,baevski2020wav2vec2} & build a large unlabeled bark corpus; evaluate task transfer \\
 2 & subwords / codecs unlock generalization~\cite{sennrich2016bpe,sharma2024whale} & discover reusable bark units before claiming translation \\
-3 & unsupervised / back-translation~\cite{artetxe2018unsupervised,sennrich2016improving} & bootstrap supervision via playback + RL, not annotators \\
-4 & multilingual sharing helps low-resource~\cite{costajussa2022nllb,johnson2017multilingual} & one shared canid encoder across species and individuals \\
-5 & references + shared tasks = credibility~\cite{papineni2002bleu,bojar2018wmt} & no error signal, no ``translator''; disclose protocols \\
-6 & scaling laws predict returns~\cite{kaplan2020scaling} & scale helps Rungs 1--3; grounding, not scale, blocks Rung 5 \\
-7 & fluency $\neq$ fidelity~\cite{ji2023hallucination,maynez2020faithfulness} & label the sentence as interface; score the classifier \\
+3 & unsupervised / back-translation~\cite{artetxe2018unsupervised,sennrich2016improving} & combine contextual labels, repeated observation, and safe behavioral feedback \\
+4 & multilingual sharing helps low-resource~\cite{costajussa2022nllb,johnson2017multilingual} & test shared dog-audio encoders across breeds and individuals \\
+5 & references + shared tasks = credibility~\cite{papineni2002bleu,bojar2018wmt} & define observable outcomes and cross-dog evaluation protocols \\
+6 & scaling laws predict returns~\cite{kaplan2020scaling} & scale can improve representations; behavioral grounding needs its own evidence \\
+7 & fluency $\neq$ fidelity~\cite{ji2023hallucination,maynez2020faithfulness} & treat generated sentences as hypotheses; test against context and behavior \\
 \bottomrule
 \end{tabular}
 \end{table}

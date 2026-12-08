@@ -1,81 +1,71 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-We began with a folkloric question, how far are we from translating what a
-dog says, and end with a more useful answer. ``Translation'' is not one
-capability but five, and the distance to each is different in kind. Signal
-detection and affect classification (Rungs~1--2) are here and shipping;
-validated affect-and-intent inference (Rung~3) is a research program with a
-foothold in the soundboard literature and a plausible horizon around 2030;
-open referential translation and free dialogue (Rungs~4--5) presuppose a
-generative symbolic system the biological evidence does not support, and
-may be permanently ill-posed. The canine Rosetta Stone is a metaphor with a
-catch: the original worked because one decree existed in three scripts, and
-for the dog there may be no decree to transcribe, only a rich, graded,
-affective life we can learn to read but not to render as sentences.
+How far are we from translating what dogs say? Current capability sits at
+signal detection and bounded affect classification (Rungs~1--2). Controlled
+soundboard studies are opening Rung~3 through choices among trained symbols and
+their behavioral consequences. No study maps a natural canine signal reliably
+onto a goal, a referent, or a word, and nothing is close to open-ended
+dialogue.
 
-Anyone who has lived with a dog knows the scene that motivates this
-literature: the pause at the door, the whine at the empty bowl, the look
-that seems to wait for an answer. The information in that moment is real,
-affect, arousal, intent, addressed to us. What the evidence does not support
-is the next step of the fantasy, a sentence inside the whine waiting for a
-decoder. Honoring the moment means reading it well, with calibrated
-uncertainty, and letting the dog's subsequent behavior correct us. That is
-a research program, and it is also a form of respect.
+Canine signals carry information about affect, arousal, identity, motivation,
+and, in structured settings, referential intent~\cite{pongracz2005barks,farago2017growls,waller2013dogfacs,bastos2024scirep}.
+Audio representations transfer across selected species and dog-specific
+tasks, while speech technology and EEG-based brain--computer interfaces
+provide methods for evaluating decoding across individuals, sessions, and
+settings~\cite{abzaliev2024bark,dog2vec2025,hagiwara2023aves,robinson2024naturelm,sharma2024whale,google2025dolphingemma,wu2022bci,apicella2024eegemotion}.
+Speech technology and EEG-based brain--computer interfaces contribute the
+evaluation practice canine work lacks: name the source and target populations,
+state the calibration budget, and report unseen individuals and later sessions
+from known individuals separately~\cite{luo2026selfpacedbci,wu2022bci,apicella2024eegemotion}.
 
-Three findings anchor the verdict. The biology: dogs signal affect,
-arousal, identity, motivation, and, with human scaffolding, referential
-intent, but they do not possess an open-ended generative
-grammar~\cite{pongracz2005barks,farago2017growls,waller2013dogfacs,bastos2024scirep}.
-The technology: the pipeline's front (encoding, structure discovery) is
-maturing fast on the cross-species foundation-model boom, while its back
-(grounding, validation) is where canine-specific work is needed and
-commercial effort is
-absent~\cite{hagiwara2023aves,robinson2024naturelm,sharma2024whale,google2025dolphingemma}.
-The evaluation: headline accuracies are unfalsifiable as translation
-metrics because no ground-truth intended message exists to score against;
-they are, at best, Rung-2 emotion-classification
-numbers~\cite{icassp2018dogbark}. The market demonstrates Rung 2 and sells
-Rung 5, and the gap between those is the subject of this survey.
+The next distance to close is the gap between affect labels and validated
+intent. Section~\ref{sec:protocol} specifies a study design that aligns sound
+with context, individual identity, and subsequent behavior; tests predictions
+on held-out dogs, handlers, sessions, and settings; and reports calibration,
+baselines, and independent behavioral outcomes. These criteria make interpretation
+falsifiable and keep animal welfare central. The answer to the title question
+is graded by rung, and in one line it is that recognition is mature and
+translation has not started; the difference between the two is not model size
+but the existence of someone who can say the machine is wrong.
 
-The way forward is better infrastructure and protocols, and Section~\ref{sec:protocol}
-specifies one in enough detail to run: a public grounded
-canine corpus, calibrated multimodal affect models, closed-loop blind
-validation, and an ethics framework that keeps welfare as the terminal
-criterion. The achievable goal is interpretation with calibrated
-uncertainty, and it is within reach this decade. The dog at the door does
-not need a transcript. It needs a listener. A field that builds the
-instruments for that listening will have made the oldest conversation
-between our species a little more honest, and a little more kind.
+\subsection{The interface question, answered}
+A brain--computer interface for a dog is possible, and nearer than the phrase
+suggests, for reasons that have nothing to do with dogs being mysterious. The
+hardware already exists: awake unrestrained canine fMRI is a trained
+routine~\cite{berns2012fmri}, and pet dogs with epilepsy have carried
+intracranial electrodes for as long as a year at a stretch, recorded
+continuously while the animals lived at
+home~\cite{ung2016canine,baldassano2016closedloop}. The paradigms
+that would transfer are the ones that ask least: P300 and steady-state visual
+potentials require attention and gaze, both of which a dog supplies without
+being trained to give them~\cite{farwell1988p300,soproni2001comprehension,miklosi2003lookback}. And the ground truth is better than the human
+version, because a dog's next action --- which door, which bowl, whether it
+looks back --- is an independent record that costs nothing to obtain. What is
+not available is the payoff the clinical literature buys with a
+125{,}000-word vocabulary~\cite{willett2023speech,card2024nejm}: those systems
+read a speech motor plan that dogs do not possess~\cite{juergens2002vocal}. No
+progress in electrodes changes that, because the missing structure is
+upstream of the device. So the defensible promise is an animal that can answer
+a question, not an animal whose meanings are transcribed --- a rung-3
+instrument, not a rung-5 licence. The soundboard already is that instrument;
+it was built by owners, not by this field, and the survey's recommendation is
+to stop treating it as a novelty and start treating it as the first working
+interface.
 
-\subsection{Limitations of this survey}
-This is a narrative survey, not a PRISMA systematic review; sources were
-gathered through structured search in November 2026, and coverage is broad
-rather than exhaustive. Several fast-moving items (WhAM, ZF-AIM, vendor
-metrics) rest on project reports and journalism rather than peer review and
-are labeled as such; commercial accuracies are reported as claims and were
-not independently verified. Some citations were confirmed to venue, year,
-and DOI via secondary indexes and should be checked against the primary
-record before reuse. The distance estimates are expert judgments, not
-forecasts, and Section~\ref{sec:future} states what would falsify them.
-The Canine Ladder Benchmark of Section~\ref{sec:protocol} is a proposal
-specified from the published record rather than a leaderboard that has been
-run; its baselines become numbers only once someone executes them, and the
-rung-5 rejection test in particular is an argument about what could count as
-evidence, not a result. These limitations bound the central claim, which is
-the point.
+\subsection{What this survey does and does not deliver}
+The Canine Ladder Benchmark of Section~\ref{sec:protocol} is a protocol
+specified from the published record, not a leaderboard that has been run: its
+baselines become numbers the first time someone executes them, and the rung-5
+rejection test is an argument about what would count as evidence rather than a
+result. Section~\ref{sec:future} states what would falsify the distance
+estimates. Fast-moving items --- the whale alphabet, the finch
+vocal-imitation model, every vendor accuracy figure --- are labeled by the tier
+of the source they come from, and a claim carried at T3 or T4 is never used as
+a result.
 
-\subsection*{Acknowledgments and tools}
-This survey was prepared with the assistance of open research-agent
-tooling, including the Scientific Agent Skills literature-review and
-autoresearch workflows~\cite{kassis2026skills}, which contributed the
-search-documentation and citation-verification discipline used here. The
-figures are original TikZ constructions released with the repository.
-
-\subsection*{Data and code availability}
-The \LaTeX\ source, figures, bibliography, and project page are openly
-available in the \texttt{woof-to-word} repository, together with the search
-log, the script that regenerates the corpus statistics of
-Figure~\ref{fig:corpus}, and its per-entry CSV output:
-\url{https://github.com/mcxiaoxiao/woof2word}. Corrections and falsification
-attempts are welcome.
+\subsection*{Tools}
+This survey was prepared with the assistance of open research-agent tooling,
+including the Scientific Agent Skills literature-review and autoresearch
+workflows~\cite{kassis2026skills}. The figures are original TikZ
+constructions.
